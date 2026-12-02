@@ -24,8 +24,8 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 <div class="box" id="timweb"><h2>🌐 Tìm món chưa đăng (theo tên hoặc ảnh)</h2><p>Gõ tên món (tên hãng + tên sản phẩm, tiếng Anh hoặc tiếng Hàn khách gửi), bấm nút để mở trang bán bên Hàn, xem giá won rồi nhập vào ô tính giá ở trên. Có ảnh mà không biết tên: bấm "Tìm bằng ảnh", chọn ảnh khách gửi.</p>
 <input id="wq" type="search" placeholder="vd: anua heartleaf toner, 토리든 세럼" autocomplete="off">
 <div class="calc" style="margin-top:8px"><button type="button" class="wb" data-u="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=">Olive Young</button><button type="button" class="wb" data-u="https://www.musinsa.com/search/goods?keyword=">Musinsa</button><button type="button" class="wb" data-u="https://search.shopping.naver.com/search/all?query=">Naver (so giá)</button><button type="button" class="wb" data-u="https://www.google.com/search?q=">Google</button></div>
-<form id="lensf" method="POST" enctype="multipart/form-data" target="_blank" style="margin-top:8px"><label class="wb" style="display:block;cursor:pointer">📷 Chọn ảnh trong thư viện để tìm món<input id="lensi" type="file" name="encoded_image" accept="image/*" hidden></label></form>
-<p>Chọn ảnh xong sẽ mở Google Lens ra tên món và chỗ bán. Không được thì mở app Google → biểu tượng máy ảnh (Lens) → chọn ảnh. Trang Hàn bấm nút dịch của trình duyệt để đọc tiếng Việt.</p></div>
+<div class="calc" style="margin-top:8px"><a class="wb" href="https://www.google.com/?hl=vi" target="_blank" rel="noopener">📷 Tìm bằng ảnh trong thư viện</a></div>
+<p>📷 Cách tìm bằng ảnh: bấm nút trên → trang Google mở ra → bấm biểu tượng <b>máy ảnh</b> ở cuối ô tìm kiếm → chọn ảnh trong thư viện (hoặc ảnh chụp màn hình tin nhắn khách) → Google hiện tên món và chỗ bán. Có app Google thì mở app → biểu tượng máy ảnh cũng được. Trang Hàn bấm nút dịch của trình duyệt để đọc tiếng Việt.</p></div>
 <div class="tabs"><button type="button" id="t1" class="on">🔎 Tìm bài cũ</button><button type="button" id="t2">📋 Bảng giá tất cả món</button></div>
 <div id="v1">
 <p>Gõ mã bài trên ảnh (vd HC1202-07), tên hãng hoặc tên món. Ra giá lúc đăng, ngày đăng và link nguồn. Giá đổi mỗi ngày: bài cũ thì mở link nguồn, nhập giá won hôm nay là ra giá bán mới (đã gồm cước, theo bảng giá shop).</p>
@@ -59,7 +59,7 @@ const cw=document.getElementById('cw'),cs=document.getElementById('cs');function
  const b=w*19.3,l=w<20000?35000:w<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);document.getElementById('cout').textContent=vnd(gia(w,cs.value));
  document.getElementById('cdet').textContent='Tiền hàng '+vnd(Math.round(b))+' + cước '+vnd(C[cs.value])+' + lãi '+vnd(Math.round(l))+' (làm tròn lên 5k)'}
 cw.addEventListener('input',calc);
-const lf=document.getElementById('lensf'),li=document.getElementById('lensi');li.addEventListener('change',()=>{if(!li.files.length)return;lf.action='https://lens.google.com/v3/upload?ep=ccm&s=&st='+Date.now();lf.submit();setTimeout(()=>{li.value=''},2000)});
+
 document.querySelectorAll('button.wb').forEach(b=>b.onclick=()=>{const v=document.getElementById('wq').value.trim();if(!v){document.getElementById('wq').focus();return}window.open(b.dataset.u+encodeURIComponent(v+(b.textContent==='Google'?' 가격':'')),'_blank','noopener')});cs.addEventListener('change',calc);
 const t1=document.getElementById('t1'),t2=document.getElementById('t2');const tab=n=>{t1.classList.toggle('on',n===1);t2.classList.toggle('on',n===2);document.getElementById('v1').hidden=n!==1;document.getElementById('v2').hidden=n!==2;if(n===2)bang()};
 t1.onclick=()=>tab(1);t2.onclick=()=>tab(2);
