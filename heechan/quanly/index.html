@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7fb8e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HeeChan QL">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HeeChan Quản lý</title>
+<style>
+:root{--bg:#f3f8fd;--card:#fff;--fg:#1e3a5f;--muted:#5d7591;--line:#d6e6f5;--accent:#2f6fb7;--soft:#e3f1fd;--sale:#e23a52;--ok:#1f8a5b;--warn:#c27c0e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b2a;--card:#16263a;--fg:#e3eefa;--muted:#9bb2cc;--line:#25405f;--accent:#7fb8e8;--soft:#1c3350;--sale:#ff6b81;--ok:#4cc38a;--warn:#f0b04a}}
+:root[data-theme="dark"]{--bg:#0f1b2a;--card:#16263a;--fg:#e3eefa;--muted:#9bb2cc;--line:#25405f;--accent:#7fb8e8;--soft:#1c3350;--sale:#ff6b81;--ok:#4cc38a;--warn:#f0b04a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#bfe0fa,#e3f1fd);color:#1e3a5f;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:1.15rem;margin:0;flex:1}header.top a{color:#1e3a5f;font-size:.85rem;text-decoration:none;background:#fff8;border-radius:999px;padding:5px 10px}
+main{max-width:720px;margin:0 auto;padding:12px 16px calc(90px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:8px 2px 7px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button i{font-style:normal;font-size:1.3rem;line-height:1}nav.tabs button.on{color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+h2{font-size:1.1rem;margin:4px 0 10px}h3{font-size:.95rem;margin:0 0 8px}
+label{display:block;font-size:.8rem;color:var(--muted);margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.mt{margin-top:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:64px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 4px;font:inherit;font-size:.88rem}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--accent)}.btn.red{background:none;color:var(--sale);border:1px solid var(--sale)}.btn.sm{padding:7px 10px;font-size:.85rem;border-radius:10px}.btn.full{width:100%}
+.big{font-size:2.1rem;font-weight:800;color:var(--sale);letter-spacing:-.5px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.92rem}.kv:last-child{border:0}.kv b{white-space:nowrap}
+.muted{color:var(--muted);font-size:.85rem}.pos{color:var(--ok)}.neg{color:var(--sale)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stat span{display:block;font-size:.78rem;color:var(--muted)}.stat b{font-size:1.15rem}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:10px;flex:none;background:var(--soft)}
+.item .tx{flex:1;min-width:0}.item .tx b{display:block;font-size:.92rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item .pr{font-weight:800;color:var(--sale);white-space:nowrap}.tag{display:inline-block;font-size:.7rem;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--accent);font-weight:700;margin-right:4px}
+.st-Chờ{background:#fff2d8;color:#a06200}.st-Đã-mua{background:#e3f1fd;color:#2f6fb7}.st-Đã-về{background:#e7defc;color:#6a3fc2}.st-Đã-giao{background:#dcf5e8;color:#1f8a5b}.st-Huỷ{background:#fde2e6;color:#c22a43}
+.search{position:sticky;top:58px;z-index:4;background:var(--bg);padding:4px 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem}.chips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 40px);background:var(--card);color:var(--fg)}
+dialog::backdrop{background:#0008}.dlg{padding:16px}.dlg h2{display:flex;justify-content:space-between;align-items:center}.x{background:none;border:0;font-size:1.5rem;color:var(--muted)}
+.line{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><h1 id="ttl">Tính giá</h1><a href="../">← Bài sale</a></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs">
+<button data-t="calc" class="on"><i>🧮</i>Tính giá</button>
+<button data-t="list"><i>📋</i>Bảng giá</button>
+<button data-t="orders"><i>🧾</i>Đơn</button>
+<button data-t="cust"><i>👥</i>Khách</button>
+<button data-t="money"><i>💰</i>Tiền</button>
+</nav>
+<dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const KEY='heechan_ql_v1',VER=1;
+const SIZES={'Nhỏ':.1,'Vừa':.3,'Lớn':.8,'Cồng kềnh':1.5};
+const STATUS=['Chờ mua','Đã mua','Đã về','Đã giao','Huỷ'];
+const DEF_SET={rate:19.3,cuoc100g:18000,minCuoc:25000,round:5000,shipVN:15000,realWonKg:7000,parcelWon:6000,perParcel:10,theme:''};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>Math.round(n||0).toLocaleString('vi-VN')+'đ';
+const won=n=>Math.round(n||0).toLocaleString('ko-KR')+'₩';
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ddmm=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+
+/* ---------- dữ liệu: chỉ thêm/di chuyển, không bao giờ xoá ---------- */
+function load(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!d){try{const b=JSON.parse(localStorage.getItem(KEY+'_bak')||'null');if(b)d=b}catch(e){}}
+  d=d||{};
+  d.v=d.v||VER;d.set=Object.assign({},DEF_SET,d.set||{});
+  d.cust=Array.isArray(d.cust)?d.cust:[];d.orders=Array.isArray(d.orders)?d.orders:[];
+  d.exp=Array.isArray(d.exp)?d.exp:[];d.mine=Array.isArray(d.mine)?d.mine:[];
+  for(const o of d.orders){o.items=Array.isArray(o.items)?o.items:[];o.status=STATUS.includes(o.status)?o.status:'Chờ mua';
+    o.ship=o.ship==null?d.set.shipVN:num(o.ship);o.paid=num(o.paid);o.date=o.date||today();
+    for(const it of o.items){it.qty=Math.max(1,num(it.qty)||1);it.won=num(it.won);it.size=SIZES[it.size]!=null?it.size:'Vừa';
+      it.kg=it.kg==null||it.kg===''?SIZES[it.size]:num(it.kg);it.rate=num(it.rate)||d.set.rate;if(it.price==null||it.price==='')it.price=priceOf(it.won,it.kg,d.set);it.price=num(it.price)}}
+  return d;
+}
+let D;
+function save(){const s=JSON.stringify(D);try{const old=localStorage.getItem(KEY);if(old)localStorage.setItem(KEY+'_bak',old);localStorage.setItem(KEY,s)}catch(e){toast('Không lưu được: bộ nhớ đầy')}}
+
+/* ---------- cách tính giá (giống make.js / Excel) ---------- */
+function laiOf(w,b){return w<20000?35000:w<100000?Math.max(.1*b,35000):Math.max(.06*b,192000)}
+function cuocOf(kg,S){S=S||D.set;return Math.max(S.minCuoc,kg*10*S.cuoc100g)}
+function priceOf(w,kg,S){S=S||D.set;if(!w)return 0;const b=w*S.rate;return Math.ceil((b+laiOf(w,b)+cuocOf(kg,S))/S.round)*S.round}
+function costOf(w,kg,rate,S){S=S||D.set;rate=rate||S.rate;return w*rate+kg*S.realWonKg*rate+S.parcelWon/S.perParcel*rate}
+function oSum(o){let goods=0,cost=0,n=0;for(const it of o.items){goods+=it.price*it.qty;cost+=costOf(it.won,it.kg,it.rate)*it.qty;n+=it.qty}
+  const total=goods+(o.ship||0);return{goods,cost,profit:goods-cost,total,due:total-(o.paid||0),n}}
+
+/* ---------- giao diện chung ---------- */
+let TAB='calc',T=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(T);T=setTimeout(()=>t.classList.remove('on'),1800)}
+function go(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#ttl').textContent={calc:'Tính giá',list:'Bảng giá',orders:'Đơn hàng',cust:'Khách hàng',money:'Tiền & lãi',set:'Cài đặt'}[t];render();scrollTo(0,0);
+  try{localStorage.setItem(KEY+'_tab',t)}catch(e){}}
+function render(){({calc:rCalc,list:rList,orders:rOrders,cust:rCust,money:rMoney,set:rSet})[TAB]()}
+function openDlg(html){$('#dlgb').innerHTML=html;const d=$('#dlg');if(!d.open)d.showModal()}
+function closeDlg(){$('#dlg').close()}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+function custName(id){const c=D.cust.find(c=>c.id===id);return c?c.name:'(khách đã xoá)'}
+function stTag(s){return `<span class="tag st-${s.replace(/\s/g,'-').split('-').slice(0,s==='Chờ mua'?1:2).join('-')}">${s}</span>`}
+
+/* ---------- 1. Tính giá ---------- */
+let C={name:'',won:'',size:'Vừa',kg:'',qty:1,img:'',code:''};
+function rCalc(){
+  $('#app').innerHTML=`
+  <div class="card">
+    <label>Tên món (không bắt buộc)</label><input id="cName" value="${esc(C.name)}" placeholder="VD: Son Rom&nd Juicy">
+    <div class="row mt"><div><label>Giá bên Hàn (₩)</label><input id="cWon" inputmode="numeric" value="${C.won?Number(C.won).toLocaleString('ko-KR'):''}" placeholder="0" style="font-size:1.3rem;font-weight:700"></div>
+    <div style="flex:.45"><label>Số lượng</label><input id="cQty" inputmode="numeric" value="${C.qty}"></div></div>
+    <label class="mt">Cỡ hàng (cân ước tính)</label>
+    <div class="seg" id="cSize">${Object.keys(SIZES).map(s=>`<button data-s="${s}" class="${C.size===s&&C.kg===''?'on':''}">${s}<br><small>${SIZES[s]}kg</small></button>`).join('')}</div>
+    <div class="row mt"><div><label>Hoặc nhập cân (kg)</label><input id="cKg" inputmode="decimal" value="${C.kg}" placeholder="${SIZES[C.size]}"></div></div>
+  </div>
+  <div class="card" id="cOut"></div>
+  <div class="row"><button class="btn ghost" id="cAdd">➕ Thêm vào đơn</button><button class="btn ghost" id="cMine">⭐ Lưu bảng giá</button></div>
+  <div class="card mt"><h3>Tìm món bên Hàn</h3><div class="row"><input id="cQ" placeholder="Tên món (tiếng Hàn/Anh)"></div>
+  <div class="row mt"><a class="btn sm ghost" id="qOY" target="_blank" rel="noopener">Olive Young</a><a class="btn sm ghost" id="qMS" target="_blank" rel="noopener">Musinsa</a><a class="btn sm ghost" id="qNV" target="_blank" rel="noopener">Naver</a></div></div>`;
+  const out=()=>{const w=num(C.won),kg=C.kg===''?SIZES[C.size]:num(C.kg),q=Math.max(1,num(C.qty)||1),S=D.set;
+    if(!w){$('#cOut').innerHTML='<div class="muted">Nhập giá won để ra giá bán.</div>';return}
+    const b=w*S.rate,l=laiOf(w,b),cu=cuocOf(kg),p=priceOf(w,kg),cost=costOf(w,kg),pr=p-cost;
+    $('#cOut').innerHTML=`<div class="muted">Giá bán / món (đã gồm ship về VN)</div><div class="big">${vnd(p)}</div>
+    ${q>1?`<div style="font-weight:700">${q} món: ${vnd(p*q)}</div>`:''}
+    <div class="mt"><div class="kv"><span>Tiền hàng ${won(w)} × ${S.rate}</span><b>${vnd(b)}</b></div>
+    <div class="kv"><span>Cước báo khách (${kg}kg)</span><b>${vnd(cu)}</b></div>
+    <div class="kv"><span>Lãi theo bảng</span><b>${vnd(l)}</b></div>
+    <div class="kv"><span>Tiền gốc thật (hàng + cước + phí kiện)</span><b>${vnd(cost)}</b></div>
+    <div class="kv"><span>Lãi thật / món</span><b class="pos">${vnd(pr)}</b></div>
+    <div class="kv"><span>Ship nội địa VN (thu riêng)</span><b>${vnd(S.shipVN)}</b></div></div>`};
+  const bind=(id,k,fmt)=>{$(id).oninput=e=>{C[k]=e.target.value;if(fmt){const raw=String(e.target.value).replace(/\D/g,'');C[k]=raw;e.target.value=raw?Number(raw).toLocaleString('ko-KR'):''}if(k==='kg')document.querySelectorAll('#cSize button').forEach(b=>b.classList.toggle('on',C.kg===''&&b.dataset.s===C.size));out()}};
+  bind('#cName','name');bind('#cWon','won',1);bind('#cQty','qty');bind('#cKg','kg');
+  $('#cSize').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.size=b.dataset.s;C.kg='';$('#cKg').value='';$('#cKg').placeholder=SIZES[C.size];document.querySelectorAll('#cSize button').forEach(x=>x.classList.toggle('on',x===b));out()};
+  const q=()=>{const v=encodeURIComponent($('#cQ').value.trim()||C.name);$('#qOY').href='https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query='+v;$('#qMS').href='https://www.musinsa.com/search/goods?keyword='+v;$('#qNV').href='https://search.shopping.naver.com/search/all?query='+v};
+  $('#cQ').oninput=q;q();
+  $('#cAdd').onclick=()=>{if(!num(C.won))return toast('Nhập giá won trước');const kg=C.kg===''?SIZES[C.size]:num(C.kg);
+    pickOrder({name:C.name||'Món lẻ',won:num(C.won),size:C.size,kg,qty:Math.max(1,num(C.qty)||1),price:priceOf(num(C.won),kg),rate:D.set.rate,img:C.img,code:C.code})};
+  $('#cMine').onclick=()=>{if(!num(C.won)||!C.name.trim())return toast('Nhập tên món + giá won');const kg=C.kg===''?SIZES[C.size]:num(C.kg);
+    D.mine.unshift({id:uid(),date:today(),name:C.name.trim(),brand:'',won:num(C.won),size:C.size,kg,img:C.img});save();toast('Đã lưu vào bảng giá')};
+  out();
+}
+
+/* ---------- 2. Bảng giá: mọi món đã đăng + món tự lưu ---------- */
+let POSTED=null,LQ='',LF='all';
+async function loadPosted(){
+  try{const r=await fetch('../all.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
+    const m=new Map();for(const x of a){if(!x.won||!x.name)continue;const k=norm(x.brand+' '+x.name);const o=m.get(k);if(!o||x.date>=o.date)m.set(k,{...x,first:o?o.first:x.date})}
+    POSTED=[...m.values()].map(x=>({...x,kg:SIZES[x.size]??.3,img:x.file?`../${x.date}/${x.file}`:x.img,thumb:x.img}));try{localStorage.setItem(KEY+'_posted',JSON.stringify(POSTED))}catch(e){}}
+  catch(e){try{POSTED=JSON.parse(localStorage.getItem(KEY+'_posted')||'[]')}catch(_){POSTED=[]}}
+  if(TAB==='list')rList();
+}
+function allProducts(){const mine=D.mine.map(x=>({...x,src:'Tự lưu',mine:true,code:'',group:'mine'}));return [...mine,...(POSTED||[])]}
+function rList(){
+  if(POSTED===null){$('#app').innerHTML='<div class="empty">Đang tải bảng giá…</div>';return}
+  const days=[...new Set((POSTED||[]).map(x=>x.date))].sort().reverse();
+  $('#app').innerHTML=`<div class="search"><input id="lQ" type="search" placeholder="Tìm tên, hãng, mã HC…" value="${esc(LQ)}"></div>
+  <div class="chips" id="lF"><button data-f="all">Tất cả</button><button data-f="beauty">Mỹ phẩm</button><button data-f="fashion">Thời trang</button><button data-f="mine">⭐ Tự lưu</button>${days.map(d=>`<button data-f="d${d}">${ddmm(d)}</button>`).join('')}</div>
+  <div class="muted" id="lN" style="margin:0 0 8px"></div><div id="lR"></div>`;
+  document.querySelectorAll('#lF button').forEach(b=>b.classList.toggle('on',b.dataset.f===LF));
+  const draw=()=>{const q=norm(LQ);let a=allProducts().filter(x=>LF==='all'||(LF[0]==='d'?x.date===LF.slice(1):LF==='mine'?x.mine:(x.group||'beauty')===LF));
+    if(q)a=a.filter(x=>norm([x.brand,x.name,x.code,x.post_code,x.src].join(' ')).includes(q));
+    a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+    $('#lN').textContent=a.length+' món • giá theo tỉ giá '+D.set.rate;
+    $('#lR').innerHTML=a.length?a.slice(0,300).map((x,i)=>{const p=priceOf(x.won,x.kg);const chg=x.price&&x.price!==p;
+      return `<div class="item" data-i="${i}">${x.thumb||x.img?`<img src="${esc(x.thumb||x.img)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.t!=1){this.dataset.t=1;this.src='${esc(x.img||'')}'}">`:'<img alt="">'}
+      <div class="tx"><b>${esc(x.brand?x.brand+' ':'')}${esc(x.name)}</b><div class="muted">${x.code?`<span class="tag">${esc(x.code)}</span>`:''}${won(x.won)} • ${esc(x.size||'')}${x.date?' • '+ddmm(x.date):''}${x.off?` • -${x.off}%`:''}</div>
+      ${chg?`<div class="muted">Giá đã đăng: ${vnd(x.price)}</div>`:''}</div><div class="pr">${vnd(p)}</div></div>`}).join(''):'<div class="empty">Không thấy món nào. Qua tab Tính giá để tính món mới.</div>';
+    $('#lR').onclick=e=>{const el=e.target.closest('.item');if(el)prodDlg(a[+el.dataset.i])}};
+  $('#lQ').oninput=e=>{LQ=e.target.value;draw()};
+  $('#lF').onclick=e=>{const b=e.target.closest('button');if(!b)return;LF=b.dataset.f;document.querySelectorAll('#lF button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+  draw();
+}
+function prodDlg(x){const p=priceOf(x.won,x.kg),cost=costOf(x.won,x.kg);
+  openDlg(`<h2>${esc(x.brand||'')} <button class="x" onclick="closeDlg()">×</button></h2>
+  ${x.img?`<img src="${esc(x.img)}" style="width:100%;border-radius:12px;max-height:340px;object-fit:contain;background:var(--soft)">`:''}
+  <h3 class="mt">${esc(x.name)}</h3><div class="big">${vnd(p)}</div>
+  <div class="kv"><span>Giá Hàn</span><b>${won(x.won)}${x.orig?` <s class="muted">${won(x.orig)}</s>`:''}</b></div>
+  <div class="kv"><span>Cỡ</span><b>${esc(x.size)} (${x.kg}kg)</b></div>
+  <div class="kv"><span>Tiền gốc thật</span><b>${vnd(cost)}</b></div><div class="kv"><span>Lãi thật</span><b class="pos">${vnd(p-cost)}</b></div>
+  ${x.code?`<div class="kv"><span>Mã bài</span><b>${esc(x.code)} • ${ddmm(x.date)}</b></div>`:''}
+  ${x.url?`<div class="kv"><span>Nguồn</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)} ↗</a></div>`:''}
+  <div class="row mt"><button class="btn" id="pAdd">➕ Thêm vào đơn</button>${x.mine?'<button class="btn red" id="pDel">Xoá</button>':''}</div>`);
+  $('#pAdd').onclick=()=>pickOrder({name:(x.brand?x.brand+' ':'')+x.name,won:x.won,size:x.size||'Vừa',kg:x.kg,qty:1,price:p,rate:D.set.rate,img:x.img||'',code:x.code||''});
+  if(x.mine)$('#pDel').onclick=()=>{if(!confirm('Xoá món này khỏi bảng giá?'))return;D.mine=D.mine.filter(m=>m.id!==x.id);save();closeDlg();rList()};
+}
+
+/* ---------- chọn đơn để thêm món ---------- */
+function pickOrder(it){const open=D.orders.filter(o=>o.status==='Chờ mua').sort((a,b)=>b.date.localeCompare(a.date));
+  openDlg(`<h2>Thêm vào đơn <button class="x" onclick="closeDlg()">×</button></h2>
+  <div class="line"><b>${esc(it.name)}</b><div class="muted">${won(it.won)} × ${it.qty} • ${vnd(it.price)}/món</div></div>
+  <button class="btn full" id="pkNew">➕ Đơn mới</button>
+  ${open.length?`<h3 class="mt">Hoặc thêm vào đơn đang chờ mua</h3>`+open.map(o=>`<div class="item" data-id="${o.id}" style="cursor:pointer"><div class="tx"><b>${esc(custName(o.cid))}</b><div class="muted">${ddmm(o.date)} • ${oSum(o).n} món • ${vnd(oSum(o).total)}</div></div><span class="btn sm ghost">Chọn</span></div>`).join(''):''}`);
+  $('#pkNew').onclick=()=>{closeDlg();orderDlg(null,it)};
+  document.querySelectorAll('#dlgb .item').forEach(el=>el.onclick=()=>{const o=D.orders.find(o=>o.id===el.dataset.id);o.items.push({...it,id:uid()});save();closeDlg();toast('Đã thêm vào đơn '+custName(o.cid))});
+}
+
+/* ---------- 3. Đơn hàng ---------- */
+let OF='open',OQ='';
+function rOrders(){
+  $('#app').innerHTML=`<div class="search"><div class="row"><input id="oQ" type="search" placeholder="Tìm khách, món…" value="${esc(OQ)}"><button class="btn" id="oNew" style="flex:none">➕ Đơn</button></div></div>
+  <div class="chips" id="oF">${[['open','Chưa xong'],['all','Tất cả'],...STATUS.map(s=>[s,s]),['debt','Còn nợ']].map(([k,l])=>`<button data-f="${k}" class="${OF===k?'on':''}">${l}</button>`).join('')}</div><div id="oR"></div>`;
+  const draw=()=>{const q=norm(OQ);let a=D.orders.filter(o=>OF==='all'||(OF==='open'?!['Đã giao','Huỷ'].includes(o.status):OF==='debt'?o.status!=='Huỷ'&&oSum(o).due>0:o.status===OF));
+    if(q)a=a.filter(o=>norm(custName(o.cid)+' '+o.items.map(i=>i.name+' '+(i.code||'')).join(' ')+' '+(o.note||'')).includes(q));
+    a.sort((x,y)=>y.date.localeCompare(x.date)||(y.id>x.id?1:-1));
+    $('#oR').innerHTML=a.length?a.map(o=>{const s=oSum(o);return `<div class="card" data-id="${o.id}" style="cursor:pointer">
+      <div class="row" style="align-items:center"><div><b>${esc(custName(o.cid))}</b> <span class="muted">${ddmm(o.date)}</span></div><div style="text-align:right;flex:none">${stTag(o.status)}</div></div>
+      <div class="muted mt">${o.items.map(i=>esc(i.name)+(i.qty>1?' ×'+i.qty:'')).join(', ')||'Chưa có món'}</div>
+      <div class="row mt" style="font-size:.88rem"><div>Tổng <b>${vnd(s.total)}</b></div><div>Lãi <b class="pos">${vnd(s.profit)}</b></div><div style="text-align:right">${s.due>0?`Còn <b class="neg">${vnd(s.due)}</b>`:'<b class="pos">Đã đủ</b>'}</div></div></div>`}).join(''):'<div class="empty">Chưa có đơn nào.</div>';
+    $('#oR').onclick=e=>{const el=e.target.closest('[data-id]');if(el)orderDlg(D.orders.find(o=>o.id===el.dataset.id))}};
+  $('#oQ').oninput=e=>{OQ=e.target.value;draw()};$('#oNew').onclick=()=>orderDlg(null);
+  $('#oF').onclick=e=>{const b=e.target.closest('button');if(!b)return;OF=b.dataset.f;document.querySelectorAll('#oF button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+  draw();
+}
+let OD=null;
+function orderDlg(o,addIt,cid){
+  OD=o?JSON.parse(JSON.stringify(o)):{id:uid(),cid:cid||'',date:today(),items:[],ship:D.set.shipVN,paid:0,status:'Chờ mua',note:'',isNew:true};
+  if(addIt)OD.items.push({...addIt,id:uid()});drawOrder();
+}
+function drawOrder(){const o=OD,s=oSum(o);
+  const custs=[...D.cust].sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+  openDlg(`<h2>${o.isNew?'Đơn mới':'Đơn '+ddmm(o.date)} <button class="x" onclick="closeDlg()">×</button></h2>
+  <label>Khách</label><div class="row"><select id="oC"><option value="">— Chọn khách —</option>${custs.map(c=>`<option value="${c.id}" ${c.id===o.cid?'selected':''}>${esc(c.name)}${c.phone?' • '+esc(c.phone):''}</option>`).join('')}</select><button class="btn ghost" id="oCN" style="flex:none">➕ Khách</button></div>
+  <div class="row mt"><div><label>Ngày đặt</label><input type="date" id="oD" value="${o.date}"></div><div><label>Trạng thái</label><select id="oS">${STATUS.map(x=>`<option ${x===o.status?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <h3 class="mt">Món (${s.n})</h3><div id="oI">${o.items.map((it,i)=>`<div class="line" data-i="${i}">
+    <div class="row"><input data-k="name" value="${esc(it.name)}" placeholder="Tên món"><button class="btn sm red" data-del style="flex:none">✕</button></div>
+    <div class="row mt"><div><label>Giá ₩</label><input data-k="won" inputmode="numeric" value="${it.won}"></div><div><label>Cỡ</label><select data-k="size">${Object.keys(SIZES).map(z=>`<option ${z===it.size?'selected':''}>${z}</option>`).join('')}</select></div><div style="flex:.6"><label>SL</label><input data-k="qty" inputmode="numeric" value="${it.qty}"></div></div>
+    <div class="row mt"><div><label>Giá bán/món</label><input data-k="price" inputmode="numeric" value="${it.price}"></div><div><label>Gốc/món</label><input disabled value="${Math.round(costOf(it.won,it.kg,it.rate)).toLocaleString('vi-VN')}"></div></div></div>`).join('')}</div>
+  <div class="row"><button class="btn ghost" id="oAI">➕ Thêm món</button><button class="btn ghost" id="oAP">📋 Từ bảng giá</button></div>
+  <div class="row mt"><div><label>Ship VN</label><input id="oSh" inputmode="numeric" value="${o.ship}"></div><div><label>Khách đã trả (cọc)</label><input id="oP" inputmode="numeric" value="${o.paid||''}" placeholder="0"></div></div>
+  <label class="mt">Ghi chú</label><input id="oN" value="${esc(o.note||'')}" placeholder="Màu, size, địa chỉ khác…">
+  <div class="card mt" style="background:var(--soft)" id="oT"></div>
+  <div class="row"><button class="btn" id="oSave">Lưu đơn</button><button class="btn ghost" id="oCopy">📄 Chốt đơn</button></div>
+  ${o.isNew?'':'<button class="btn red full mt" id="oDel">Xoá đơn</button>'}`);
+  const tot=()=>{const s=oSum(o);$('#oT').innerHTML=`<div class="kv"><span>Tiền hàng</span><b>${vnd(s.goods)}</b></div><div class="kv"><span>Ship VN</span><b>${vnd(o.ship)}</b></div>
+    <div class="kv"><span>Khách phải trả</span><b>${vnd(s.total)}</b></div><div class="kv"><span>Đã trả</span><b>${vnd(o.paid)}</b></div><div class="kv"><span>Còn phải thu</span><b class="${s.due>0?'neg':'pos'}">${vnd(s.due)}</b></div>
+    <div class="kv"><span>Tiền gốc (hàng + cước)</span><b>${vnd(s.cost)}</b></div><div class="kv"><span>Lãi</span><b class="pos">${vnd(s.profit)}</b></div>`};
+  const pull=()=>{o.cid=$('#oC').value;o.date=$('#oD').value||today();o.status=$('#oS').value;o.ship=num($('#oSh').value);o.paid=num($('#oP').value);o.note=$('#oN').value};
+  ['#oC','#oD','#oS','#oSh','#oP','#oN'].forEach(id=>$(id).oninput=()=>{pull();tot()});
+  $('#oI').oninput=e=>{const el=e.target,ln=el.closest('.line');if(!ln||!el.dataset.k)return;const it=o.items[+ln.dataset.i],k=el.dataset.k;
+    if(k==='name')it.name=el.value;else if(k==='size'){it.size=el.value;it.kg=SIZES[it.size];it.price=priceOf(it.won,it.kg)}
+    else if(k==='won'){it.won=num(el.value);it.rate=D.set.rate;it.price=priceOf(it.won,it.kg)}else if(k==='qty')it.qty=Math.max(1,num(el.value)||1);else if(k==='price')it.price=num(el.value);
+    if(k==='won'||k==='size'){ln.querySelector('[data-k=price]').value=it.price;ln.querySelector('input[disabled]').value=Math.round(costOf(it.won,it.kg,it.rate)).toLocaleString('vi-VN')}tot()};
+  $('#oI').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;pull();o.items.splice(+b.closest('.line').dataset.i,1);drawOrder()};
+  $('#oAI').onclick=()=>{pull();o.items.push({id:uid(),name:'',won:0,size:'Vừa',kg:.3,qty:1,price:0,rate:D.set.rate});drawOrder()};
+  $('#oAP').onclick=()=>{pull();pickProd()};
+  $('#oCN').onclick=()=>{pull();custDlg(null,c=>{o.cid=c.id;drawOrder()})};
+  $('#oSave').onclick=()=>{pull();if(!o.cid)return toast('Chọn khách trước');delete o.isNew;o.items=o.items.filter(i=>i.name||i.won);
+    const i=D.orders.findIndex(x=>x.id===o.id);if(i>=0)D.orders[i]=o;else D.orders.push(o);save();closeDlg();toast('Đã lưu đơn');render()};
+  $('#oCopy').onclick=()=>{pull();const s=oSum(o);const txt=`HeeChan • Chốt đơn ${ddmm(o.date)}\nKhách: ${custName(o.cid)}\n\n${o.items.map((i,k)=>`${k+1}. ${i.name}${i.qty>1?' x'+i.qty:''}: ${vnd(i.price*i.qty)}`).join('\n')}\n\nTiền hàng: ${vnd(s.goods)}\nShip nội địa: ${vnd(o.ship)}\nTổng: ${vnd(s.total)}${o.paid?`\nĐã cọc: ${vnd(o.paid)}\nCòn lại: ${vnd(s.due)}`:''}`;
+    copy(txt)};
+  if(!o.isNew)$('#oDel').onclick=()=>{if(!confirm('Xoá hẳn đơn này?'))return;D.orders=D.orders.filter(x=>x.id!==o.id);save();closeDlg();render()};
+  tot();
+}
+function pickProd(){let q='';const a=allProducts();
+  openDlg(`<h2>Chọn từ bảng giá <button class="x" id="ppB">←</button></h2><input id="ppQ" type="search" placeholder="Tìm tên, hãng, mã…"><div id="ppR" class="mt"></div>`);
+  const draw=()=>{const n=norm(q);const r=a.filter(x=>!n||norm([x.brand,x.name,x.code].join(' ')).includes(n)).slice(0,60);
+    $('#ppR').innerHTML=r.map((x,i)=>`<div class="item" data-i="${i}" style="cursor:pointer">${x.img?`<img src="${esc(x.img)}" loading="lazy" alt="">`:''}<div class="tx"><b>${esc(x.brand?x.brand+' ':'')}${esc(x.name)}</b><div class="muted">${x.code?esc(x.code)+' • ':''}${won(x.won)}</div></div><div class="pr">${vnd(priceOf(x.won,x.kg))}</div></div>`).join('')||'<div class="empty">Không thấy</div>';
+    $('#ppR').onclick=e=>{const el=e.target.closest('.item');if(!el)return;const x=r[+el.dataset.i];OD.items.push({id:uid(),name:(x.brand?x.brand+' ':'')+x.name,won:x.won,size:x.size||'Vừa',kg:x.kg,qty:1,price:priceOf(x.won,x.kg),rate:D.set.rate,img:x.img||'',code:x.code||''});drawOrder()}};
+  $('#ppQ').oninput=e=>{q=e.target.value;draw()};$('#ppB').onclick=drawOrder;draw();
+}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Đã sao chép, dán gửi khách')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Đã sao chép')})}
+
+/* ---------- 4. Khách ---------- */
+let CQ='';
+function custStats(id){let tot=0,due=0,profit=0,n=0;for(const o of D.orders)if(o.cid===id&&o.status!=='Huỷ'){const s=oSum(o);tot+=s.total;due+=s.due;profit+=s.profit;n++}return{tot,due,profit,n}}
+function rCust(){
+  $('#app').innerHTML=`<div class="search"><div class="row"><input id="kQ" type="search" placeholder="Tìm tên, SĐT…" value="${esc(CQ)}"><button class="btn" id="kNew" style="flex:none">➕ Khách</button></div></div><div id="kR"></div>`;
+  const draw=()=>{const q=norm(CQ);const a=D.cust.filter(c=>!q||norm(c.name+' '+c.phone+' '+c.fb).includes(q)).map(c=>({c,s:custStats(c.id)})).sort((x,y)=>y.s.due-x.s.due||y.s.tot-x.s.tot);
+    $('#kR').innerHTML=a.length?a.map(({c,s})=>`<div class="card" data-id="${c.id}" style="cursor:pointer"><div class="row"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'')}${c.fb?' • '+esc(c.fb):''}</div></div><div style="text-align:right;flex:none">${s.due>0?`<b class="neg">Nợ ${vnd(s.due)}</b>`:''}<div class="muted">${s.n} đơn • ${vnd(s.tot)}</div></div></div></div>`).join(''):'<div class="empty">Chưa có khách nào.</div>';
+    $('#kR').onclick=e=>{const el=e.target.closest('[data-id]');if(el)custView(el.dataset.id)}};
+  $('#kQ').oninput=e=>{CQ=e.target.value;draw()};$('#kNew').onclick=()=>custDlg(null,()=>rCust());draw();
+}
+function custView(id){const c=D.cust.find(c=>c.id===id),s=custStats(id),os=D.orders.filter(o=>o.cid===id).sort((a,b)=>b.date.localeCompare(a.date));
+  openDlg(`<h2>${esc(c.name)} <button class="x" onclick="closeDlg()">×</button></h2>
+  <div class="muted">${c.phone?`<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''} ${c.fb?' • '+esc(c.fb):''}</div>${c.addr?`<div class="muted">${esc(c.addr)}</div>`:''}${c.note?`<div class="muted">${esc(c.note)}</div>`:''}
+  <div class="stats mt"><div class="stat"><span>Tổng mua</span><b>${vnd(s.tot)}</b></div><div class="stat"><span>Còn nợ</span><b class="${s.due>0?'neg':''}">${vnd(s.due)}</b></div><div class="stat"><span>Số đơn</span><b>${s.n}</b></div><div class="stat"><span>Lãi từ khách</span><b class="pos">${vnd(s.profit)}</b></div></div>
+  <div class="row mt"><button class="btn" id="kvO">➕ Đơn cho khách</button><button class="btn ghost" id="kvE">✏️ Sửa</button></div>
+  <h3 class="mt">Đơn của khách</h3>${os.map(o=>`<div class="item" data-id="${o.id}" style="cursor:pointer"><div class="tx"><b>${ddmm(o.date)} • ${o.items.length} món</b><div class="muted">${o.items.map(i=>esc(i.name)).join(', ')}</div></div><div style="text-align:right">${stTag(o.status)}<div class="pr">${vnd(oSum(o).total)}</div></div></div>`).join('')||'<div class="muted">Chưa có đơn</div>'}`);
+  $('#kvO').onclick=()=>orderDlg(null,null,id);$('#kvE').onclick=()=>custDlg(c,()=>custView(id));
+  document.querySelectorAll('#dlgb .item').forEach(el=>el.onclick=()=>orderDlg(D.orders.find(o=>o.id===el.dataset.id)));
+}
+function custDlg(c,done){const isNew=!c;c=c?{...c}:{id:uid(),name:'',phone:'',addr:'',fb:'',note:''};
+  openDlg(`<h2>${isNew?'Khách mới':'Sửa khách'} <button class="x" onclick="closeDlg()">×</button></h2>
+  <label>Tên khách</label><input id="kN" value="${esc(c.name)}"><label class="mt">SĐT</label><input id="kP" inputmode="tel" value="${esc(c.phone)}">
+  <label class="mt">Facebook / Zalo</label><input id="kF" value="${esc(c.fb)}"><label class="mt">Địa chỉ</label><input id="kA" value="${esc(c.addr)}">
+  <label class="mt">Ghi chú</label><input id="kO" value="${esc(c.note)}"><button class="btn full mt" id="kS">Lưu khách</button>${isNew?'':'<button class="btn red full mt" id="kD">Xoá khách</button>'}`);
+  $('#kN').focus();
+  $('#kS').onclick=()=>{c.name=$('#kN').value.trim();if(!c.name)return toast('Nhập tên khách');c.phone=$('#kP').value.trim();c.fb=$('#kF').value.trim();c.addr=$('#kA').value.trim();c.note=$('#kO').value.trim();
+    const i=D.cust.findIndex(x=>x.id===c.id);if(i>=0)D.cust[i]=c;else D.cust.push(c);save();toast('Đã lưu khách');done&&done(c)};
+  if(!isNew)$('#kD').onclick=()=>{if(D.orders.some(o=>o.cid===c.id))return toast('Khách còn đơn, xoá đơn trước');if(!confirm('Xoá khách này?'))return;D.cust=D.cust.filter(x=>x.id!==c.id);save();closeDlg();rCust()};
+}
+
+/* ---------- 5. Tiền & lãi ---------- */
+let MM=today().slice(0,7);
+function rMoney(){
+  const months=[...new Set([today().slice(0,7),...D.orders.map(o=>o.date.slice(0,7)),...D.exp.map(e=>e.date.slice(0,7))])].sort().reverse();
+  const os=D.orders.filter(o=>o.status!=='Huỷ'&&(MM==='all'||o.date.startsWith(MM))),ex=D.exp.filter(e=>MM==='all'||e.date.startsWith(MM));
+  let g=0,c=0,p=0,sh=0,paid=0,due=0,n=0;for(const o of os){const s=oSum(o);g+=s.goods;c+=s.cost;p+=s.profit;sh+=o.ship;paid+=o.paid;due+=s.due;n+=s.n}
+  const exs=ex.reduce((a,e)=>a+num(e.amount),0);
+  let allDue=0;for(const o of D.orders)if(o.status!=='Huỷ'){const d=oSum(o).due;if(d>0)allDue+=d}
+  $('#app').innerHTML=`<div class="chips" id="mF"><button data-m="all">Tất cả</button>${months.map(m=>`<button data-m="${m}">Tháng ${+m.slice(5)}/${m.slice(2,4)}</button>`).join('')}</div>
+  <div class="stats"><div class="stat"><span>Doanh thu hàng</span><b>${vnd(g)}</b></div><div class="stat"><span>Tiền gốc (hàng + cước)</span><b>${vnd(c)}</b></div>
+  <div class="stat"><span>Lãi gộp</span><b class="pos">${vnd(p)}</b></div><div class="stat"><span>Lãi sau chi phí</span><b class="${p-exs>=0?'pos':'neg'}">${vnd(p-exs)}</b></div>
+  <div class="stat"><span>Đã thu</span><b>${vnd(paid)}</b></div><div class="stat"><span>Còn phải thu</span><b class="neg">${vnd(due)}</b></div>
+  <div class="stat"><span>Số đơn / món</span><b>${os.length} / ${n}</b></div><div class="stat"><span>Ship VN thu hộ</span><b>${vnd(sh)}</b></div></div>
+  ${allDue>0&&MM!=='all'?`<div class="muted mt">Tổng khách còn nợ (mọi tháng): <b class="neg">${vnd(allDue)}</b></div>`:''}
+  <div class="card mt"><div class="row" style="align-items:center"><h3 style="margin:0">Chi phí khác</h3><button class="btn sm" id="eNew" style="flex:none">➕ Thêm</button></div>
+  <div class="muted">Quảng cáo, hộp gói, phí chuyển tiền…</div>
+  ${ex.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="kv" data-id="${e.id}"><span>${ddmm(e.date)} • ${esc(e.name)}</span><b>${vnd(e.amount)} <button class="btn sm red" data-del="${e.id}" style="padding:2px 8px">✕</button></b></div>`).join('')||''}
+  ${ex.length?`<div class="kv"><span><b>Tổng</b></span><b>${vnd(exs)}</b></div>`:''}</div>
+  <div class="card"><h3>Lãi theo tháng</h3>${months.map(m=>{let pp=0,gg=0;for(const o of D.orders)if(o.status!=='Huỷ'&&o.date.startsWith(m)){const s=oSum(o);pp+=s.profit;gg+=s.goods}const e=D.exp.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+num(x.amount),0);
+    return `<div class="kv"><span>Tháng ${+m.slice(5)}/${m.slice(2,4)} <span class="muted">• bán ${vnd(gg)}</span></span><b class="${pp-e>=0?'pos':'neg'}">${vnd(pp-e)}</b></div>`}).join('')}</div>
+  <button class="btn ghost full" id="goSet">⚙️ Cài đặt, tỉ giá, sao lưu</button>`;
+  document.querySelectorAll('#mF button').forEach(b=>b.classList.toggle('on',b.dataset.m===MM));
+  $('#mF').onclick=e=>{const b=e.target.closest('button');if(b){MM=b.dataset.m;rMoney()}};
+  $('#eNew').onclick=()=>{openDlg(`<h2>Chi phí khác <button class="x" onclick="closeDlg()">×</button></h2><label>Nội dung</label><input id="eN" placeholder="VD: Chạy quảng cáo FB"><div class="row mt"><div><label>Số tiền (đ)</label><input id="eA" inputmode="numeric"></div><div><label>Ngày</label><input type="date" id="eD" value="${today()}"></div></div><button class="btn full mt" id="eS">Lưu</button>`);
+    $('#eS').onclick=()=>{const a=num($('#eA').value);if(!a)return toast('Nhập số tiền');D.exp.push({id:uid(),name:$('#eN').value.trim()||'Chi phí',amount:a,date:$('#eD').value||today()});save();closeDlg();rMoney()}};
+  $('#app').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Xoá khoản chi này?'))return;D.exp=D.exp.filter(e=>e.id!==b.dataset.del);save();rMoney()});
+  $('#goSet').onclick=()=>go('set');
+}
+
+/* ---------- Cài đặt ---------- */
+function rSet(){const S=D.set;
+  $('#app').innerHTML=`<div class="card"><h3>Cách tính giá</h3>
+  <div class="row"><div><label>Tỉ giá (đ/₩)</label><input id="sRate" inputmode="decimal" value="${S.rate}"></div><div><label>Cước báo khách /100g</label><input id="sC" inputmode="numeric" value="${S.cuoc100g}"></div></div>
+  <div class="row mt"><div><label>Cước tối thiểu/món</label><input id="sMin" inputmode="numeric" value="${S.minCuoc}"></div><div><label>Làm tròn lên</label><input id="sR" inputmode="numeric" value="${S.round}"></div></div>
+  <div class="row mt"><div><label>Ship VN mặc định</label><input id="sSh" inputmode="numeric" value="${S.shipVN}"></div><div></div></div>
+  <div class="muted mt">Lãi: dưới 20.000₩ cố định 35k • 20.000–99.999₩ 10% (ít nhất 35k) • từ 100.000₩ 6% (ít nhất 192k)</div></div>
+  <div class="card"><h3>Chi phí thật (tính tiền gốc, lãi)</h3>
+  <div class="row"><div><label>Cước thật ₩/kg</label><input id="sW" inputmode="numeric" value="${S.realWonKg}"></div><div><label>Phí 1 kiện ₩</label><input id="sP" inputmode="numeric" value="${S.parcelWon}"></div><div><label>Món/kiện</label><input id="sN" inputmode="numeric" value="${S.perParcel}"></div></div></div>
+  <button class="btn full" id="sSave">Lưu cài đặt</button>
+  <div class="card mt"><h3>Sao lưu dữ liệu</h3><div class="muted">Dữ liệu chỉ nằm trên máy này. Thỉnh thoảng bấm “Tải bản sao lưu” để giữ một bản, đổi máy thì “Khôi phục”.</div>
+  <div class="row mt"><button class="btn ghost" id="sExp">⬇️ Tải bản sao lưu</button><label class="btn ghost" style="margin:0;color:var(--accent);font-size:1rem">⬆️ Khôi phục<input type="file" id="sImp" accept=".json,application/json" class="hide"></label></div>
+  <div class="muted mt">${D.cust.length} khách • ${D.orders.length} đơn • ${D.mine.length} món tự lưu</div></div>
+  <div class="card"><h3>Giao diện</h3><div class="seg" id="sTh"><button data-v="">Theo máy</button><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div></div>`;
+  document.querySelectorAll('#sTh button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.theme||'')));
+  $('#sTh').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.v;applyTheme();save();rSet()};
+  $('#sSave').onclick=()=>{const v=(id,min)=>{const n=num($(id).value);return n>0?n:min};
+    S.rate=v('#sRate',S.rate);S.cuoc100g=v('#sC',S.cuoc100g);S.minCuoc=v('#sMin',S.minCuoc);S.round=v('#sR',S.round);S.shipVN=num($('#sSh').value);
+    S.realWonKg=v('#sW',S.realWonKg);S.parcelWon=num($('#sP').value);S.perParcel=v('#sN',S.perParcel);save();toast('Đã lưu cài đặt')};
+  $('#sExp').onclick=()=>{const b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='heechan_quanly_'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
+  $('#sImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.orders))throw 0;
+    if(!confirm(`Khôi phục ${x.cust?.length||0} khách, ${x.orders.length} đơn? Dữ liệu hiện tại sẽ được gộp, không mất.`))return;
+    const merge=(a,b)=>{const m=new Map(a.map(i=>[i.id,i]));for(const i of b||[])m.set(i.id,i);return[...m.values()]};
+    D.cust=merge(D.cust,x.cust);D.orders=merge(D.orders,x.orders);D.exp=merge(D.exp,x.exp);D.mine=merge(D.mine,x.mine);save();D=load();toast('Đã khôi phục');rSet()}catch(_){toast('File không đúng')}};
+}
+function applyTheme(){const t=D.set.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+
+D=load();save();applyTheme();
+let t0='calc';try{t0=localStorage.getItem(KEY+'_tab')||'calc'}catch(e){}
+go(['calc','list','orders','cust','money','set'].includes(t0)?t0:'calc');
+loadPosted();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
