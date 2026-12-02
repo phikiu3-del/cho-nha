@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 <h1>🔎 Tìm món, tính giá & bảng giá HeeChan</h1>
 <div class="box" id="auto"><h2>🤖 Tìm món + báo giá tự động</h2><p>Khách hỏi món chưa đăng: gõ tên hãng hoặc tên món (tiếng Anh, tiếng Việt hay tiếng Hàn đều được). Trang tự tìm trong kho giá hơn 800 món bán chạy bên Hàn (cập nhật mỗi đêm), báo nơi bán, giá won và <b>giá bán cho khách</b> luôn. Đổi cỡ hàng nếu món to/nhỏ hơn.</p>
 <input id="aq" type="search" placeholder="vd: anua toner, kem chống nắng, torriden serum, 쿠션" autocomplete="off">
-<p id="anote"></p><div id="aout"></div></div>
+<p class="rnote"></p><p id="anote"></p><div id="aout"></div></div>
 <div class="box" id="tinh"><h2>🧮 Tự tính giá (nhập giá won)</h2><p>Khách hỏi món ngoài bài đăng: xem giá won trên web Hàn, nhập vào đây, chọn cỡ hàng. Ra giá bán đã gồm cước về VN (chưa gồm ship nội địa 15k).</p>
 <div class="calc"><input id="cw" type="number" inputmode="numeric" placeholder="Giá won, vd 25000"><select id="cs"><option value="Nhỏ">Nhỏ ~100g (son, cushion, mặt nạ ít)</option><option value="Vừa" selected>Vừa ~300g (serum, kem, set nhỏ)</option><option value="Lớn">Lớn ~800g (chai to, set đôi lớn, túi nhỏ)</option><option value="Cồng kềnh">Cồng kềnh ~1,5kg (giày, túi to)</option></select></div>
 <div class="big" id="cout">–</div><p id="cdet"></p></div>
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 <div id="v2" hidden><p id="bnote"></p><input id="bq" type="search" placeholder="Lọc theo tên, hãng, mã…" autocomplete="off"><table><thead><tr><th>Món</th><th>Won</th><th>Giá VN</th></tr></thead><tbody id="btb"></tbody></table></div>
 <p><a href="./">← Bài sale mới nhất</a></p>
 </main><script>
-const C={'Nhỏ':25000,'Vừa':54000,'Lớn':144000,'Cồng kềnh':270000};const gia=(won,size)=>{const b=won*19.3,l=won<20000?35000:won<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);return Math.ceil((b+l+(C[size]||25000))/5000)*5000};
+let R=19.4;const C={'Nhỏ':25000,'Vừa':54000,'Lớn':144000,'Cồng kềnh':270000};const gia=(won,size)=>{const b=won*R,l=won<20000?35000:won<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);return Math.ceil((b+l+(C[size]||25000))/5000)*5000};
 const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const vnd=n=>n.toLocaleString('vi-VN')+'đ',norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 let all=[];const out=document.getElementById('out'),q=document.getElementById('q');
@@ -59,7 +59,7 @@ fetch('all.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{all=j.sort((a,b)
 q.addEventListener('input',show);
 // Máy tính giá + bảng giá (giá won mới nhất: cur_won nếu đêm đó đã kiểm lại, không thì giá lúc đăng)
 const cw=document.getElementById('cw'),cs=document.getElementById('cs');function calc(){const w=+cw.value;if(!(w>0)){document.getElementById('cout').textContent='–';document.getElementById('cdet').textContent='';return}
- const b=w*19.3,l=w<20000?35000:w<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);document.getElementById('cout').textContent=vnd(gia(w,cs.value));
+ const b=w*R,l=w<20000?35000:w<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);document.getElementById('cout').textContent=vnd(gia(w,cs.value));
  document.getElementById('cdet').textContent='Tiền hàng '+vnd(Math.round(b))+' + cước '+vnd(C[cs.value])+' + lãi '+vnd(Math.round(l))+' (làm tròn lên 5k)'}
 cw.addEventListener('input',calc);
 
@@ -99,4 +99,6 @@ function ashow(){const t=norm(aq.value).replace(/\s+/g,' ').trim();if(!t){aout.r
  aout.replaceChildren(...full.slice(0,40).map(acard))}
 aq.addEventListener('input',ashow);
 fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{cat=j.items.filter(x=>x.w>0);cat.forEach(it=>it._h=norm([it.b,it.bk,it.n,it.vn,it.k,it.cat,it.src].join(' ')));anote.textContent='Kho giá: '+cat.length+' món, cập nhật '+j.date.split('-').reverse().join('/')+'.';if(aq.value)ashow()}).catch(()=>{anote.textContent='Chưa tải được kho giá, dùng mục tự tính bên dưới.'});
+
+fetch('rate.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(j.rate>5&&j.rate<50){R=j.rate;document.querySelectorAll('.rnote').forEach(e=>e.textContent='💱 Tỉ giá hôm nay ('+(j.date||'').split('-').reverse().slice(0,2).join('/')+'): 1₩ = '+String(R).replace('.',',')+'đ. Giá tự tính lại theo tỉ giá mỗi ngày.');if(aq.value)ashow();try{if(all.length){show();bang()}calc()}catch(e){}}}).catch(()=>{});
 </script></body></html>
