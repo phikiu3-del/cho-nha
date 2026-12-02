@@ -1,0 +1,346 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"></head><body>
+<title>Bài sale hôm nay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+/* Một cột thẻ dọc, mỗi thẻ = 1 bài đăng: ảnh, caption, nút sao chép */
+:root{--bg:#f3f8fd;--card:#ffffff;--fg:#1e3a5f;--muted:#5d7591;--accent:#2f6fb7;--accent-fg:#fff;--line:#d6e6f5;--sale:#d6334b;
+--f:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1823;--card:#16222f;--fg:#e8f0f8;--muted:#9fb3c8;--accent:#8cc4f0;--accent-fg:#0f1823;--line:#25384c;--sale:#ff6b80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1823;--card:#16222f;--fg:#e8f0f8;--muted:#9fb3c8;--accent:#8cc4f0;--accent-fg:#0f1823;--line:#25384c;--sale:#ff6b80;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:15px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-size:1.6rem;font-weight:800;margin:0;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--muted)}
+.num{font-weight:800;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.won{margin-left:auto;font-variant-numeric:tabular-nums}
+.card img{width:100%;height:auto;border-radius:10px;display:block}
+.nguon{margin:0;font-size:.78rem;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}.nguon a{color:inherit}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.96);overflow-y:auto;padding:0 10px 30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#viewer .vbar{position:sticky;top:0;width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#0f1d2e;color:#fff;padding:10px 4px;font-size:.9rem}
+#viewer img{width:100%;max-width:540px;height:auto;-webkit-touch-callout:default;user-select:auto}#viewer button{flex:none}
+.tip{font-size:.85rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.code{font-size:.75rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+button.save{width:100%;margin:2px 0}
+details.le summary{font-size:.85rem;color:var(--muted);cursor:pointer;padding:4px 0}
+.hint{margin:0;font-size:.8rem;color:var(--muted);text-align:center}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:11px 16px;cursor:pointer;flex:1}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sale);outline-offset:2px}
+.done{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.card.is-done{opacity:.55}
+.time{font-weight:700;color:var(--sale)}.gl{font-weight:600;color:var(--fg)}.cnts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--muted);font-size:.85rem}
+.sched{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.sched summary{font-weight:700;cursor:pointer}.sched p{margin:6px 0;color:var(--muted);font-size:.85rem}.sched ol{margin:0;padding-left:1.2em;display:grid;gap:4px}.sched a{color:var(--fg);text-decoration:none}.sched b{color:var(--sale);font-variant-numeric:tabular-nums}
+.tpl b{font-size:1rem}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.thumbs img{border-radius:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}nav a{color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:.9rem}
+.grp{display:flex;flex-direction:column;gap:20px;scroll-margin-top:12px}.grp h2{margin:8px 0 0;font-size:1.25rem;font-weight:800}.grp h2 span{font-size:.85rem;font-weight:400;color:var(--muted)}
+</style>
+<div class="wrap">
+<header><h1>HeeChan • Bài sale 03/12</h1><p>16 bài. Mỹ phẩm mỗi món 1 bài, giày/túi gộp theo hãng. Đăng theo giờ ghi trên từng bài. Lưu ảnh, sao chép caption rồi dán vào Facebook hoặc Threads.</p><p class="tip"><a href="/cho-nha/heechan/tim.html"><b>🔎 Tìm bài cũ theo mã / tên món</b></a> (khách hỏi hàng bài cũ thì tra ở đây)<br>📲 Bấm “⬇️ Lưu ảnh” → chọn “Lưu hình ảnh” (hoặc nhấn giữ ảnh hiện ra → “Thêm vào Ảnh”). Ảnh lỡ vào mục Tệp: mở app Tệp → chọn ảnh → nút Chia sẻ → “Lưu hình ảnh”.</p><div class="cnts"><span class="cnt">Bài nội dung (không bán hàng): 1</span><span class="cnt">Mỹ phẩm: 12</span><span class="cnt">Giày, túi & thời trang: 3</span></div><nav><a href="#lich">Bài đăng theo giờ</a><a href="#mau-tra-loi">Mẫu trả lời khách</a><a href="#chinh-sach">Chính sách</a><a href="#uy-tin">Uy tín & khách quen</a></nav></header>
+
+<section class="grp" id="lich"><h2>Bài đăng theo giờ <span>giờ Việt Nam, đăng từ trên xuống</span></h2><article class="card" id="m08"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 1/16</span><span class="time">Đăng 07:30</span><span class="code">HC1203-08</span><span class="src">Olive Young</span><span class="won">28,500₩ • Lớn</span></div>
+<img src="anh_08.jpg?v=mx6aa1kj" alt="Aunove Mặt nạ tóc Deep Damage Repair 320ml x2" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_08" data-save="anh_08.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c08" readonly rows="9">⭐ TOP 18 BÁN CHẠY • GIẢM 32% ⭐
+Aunove Mặt nạ tóc Deep Damage Repair 320ml x2
+Ủ tóc phục hồi tóc hư tổn, set đôi 2 chai lớn.
+
+💰 750.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-08
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #aunove</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005235" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005235</a></div>
+<div class="row"><button type="button" data-copy="c08">Sao chép caption</button><label class="done"><input type="checkbox" id="d08" data-done="2026-12-03-08"> Đã đăng</label></div></article>
+<article class="card" id="m07"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 2/16</span><span class="time">Đăng 08:15</span><span class="code">HC1203-07</span><span class="src">Olive Young</span><span class="won">28,800₩ • Vừa</span></div>
+<img src="anh_07.jpg?v=mx6aa1kj" alt="La Roche-Posay Kem phục hồi Cicaplast Baume B5+ 100ml" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_07" data-save="anh_07.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c07" readonly rows="9">⭐ TOP 14 BÁN CHẠY • GIẢM 30% ⭐
+La Roche-Posay Kem phục hồi Cicaplast Baume B5+ 100ml
+Kem B5 phục hồi da, set kèm toner Cica 50ml, serum mini và túi.
+
+💰 670.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-07
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #larocheposay</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004805" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004805</a></div>
+<div class="row"><button type="button" data-copy="c07">Sao chép caption</button><label class="done"><input type="checkbox" id="d07" data-done="2026-12-03-07"> Đã đăng</label></div></article>
+<article class="card" id="mg16"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 3/16</span><span class="time">Đăng 09:00</span><span class="code">HC1203-G16</span><span class="src">Olive Young</span><span class="won">3 mẫu</span></div>
+<img src="anh_g16.jpg?v=mx6aa1kj" alt="Sữa rửa mặt giảm sâu ảnh 1" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_g16" data-save="anh_g16.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+<details class="le"><summary>Ảnh lẻ từng mẫu (3 ảnh, đăng thêm nếu muốn)</summary><button type="button" class="save" data-name="heechan_g16_le" data-save="anh_16.jpg?v=mx6aa1kj anh_17.jpg?v=mx6aa1kj anh_18.jpg?v=mx6aa1kj">⬇️ Lưu 3 ảnh lẻ</button><div class="thumbs"><img src="anh_16.jpg?v=mx6aa1kj" alt="Sữa rửa mặt Yam Milk 220ml + refill" loading="lazy" width="1080" height="1350"><img src="anh_17.jpg?v=mx6aa1kj" alt="Sữa rửa mặt đậu xanh 80ml x3 (+quà)" loading="lazy" width="1080" height="1350"><img src="anh_18.jpg?v=mx6aa1kj" alt="Sữa rửa mặt tạo bọt 240ml + refill 240ml" loading="lazy" width="1080" height="1350"></div></details>
+<textarea id="cg16" readonly rows="11">🔥 SỮA RỬA MẶT GIẢM SÂU • GIẢM TỚI 45% 🔥
+
+1. Sữa rửa mặt Yam Milk 220ml + refill (-45%): 420.000đ
+2. Sữa rửa mặt đậu xanh 80ml x3 (+quà) (-30%): 860.000đ
+3. Sữa rửa mặt tạo bọt 240ml + refill 240ml (-29%): 795.000đ
+
+💰 Giá đã gồm ship về VN
+💬 Inbox số món để đặt • Mã HC1203-G16
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #hànghànchínhhãng #isntree</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> 1. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005353" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005353</a><br>2. Musinsa – <a href="https://www.musinsa.com/products/4514838" target="_blank" rel="noopener">musinsa.com/products/4514838</a><br>3. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000232081" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000232081</a></div>
+<div class="row"><button type="button" data-copy="cg16">Sao chép caption</button><label class="done"><input type="checkbox" id="dg16" data-done="2026-12-03-g16"> Đã đăng</label></div></article>
+<article class="card" id="mn1"><div class="meta"><span class="gl">Bài nội dung (không bán hàng)</span><span class="num">Bài 4/16</span><span class="time">Đăng 10:00</span><span class="code">HC1203-N1</span><span class="src">Mẹo chọn size</span></div><img src="anh_n1.jpg?v=mx6aa1kj" alt="Chọn size giày Hàn theo mm" loading="lazy" width="1080" height="1350"><button type="button" class="save" data-name="heechan_n1" data-save="anh_n1.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button><textarea id="cn1" readonly rows="10">👟 MUA GIÀY HÀN CHỌN SIZE SAO CHO CHUẨN?
+
+Giày bên Hàn ghi size theo mm (220, 230, 240...), không phải 36, 37, 38.
+
+1️⃣ Đo chân buổi tối (lúc chân to nhất): đặt chân lên giấy, đánh dấu gót và ngón dài nhất, đo bằng thước, tính ra mm.
+2️⃣ Size Hàn ≈ chiều dài chân. Thích đi rộng, đi tất dày thì cộng thêm 5mm.
+3️⃣ Adidas, Vans, Puma thường đúng size. Converse Chuck 70 hơi rộng, nên lùi 5mm.
+
+Ví dụ: chân dài 235mm → chọn 235 hoặc 240.
+
+Không chắc size thì cứ inbox chiều dài chân, mình tư vấn theo từng mẫu nha 💌
+
+#giàyhànquốc #ordergiày #sizegiày</textarea><div class="row"><button type="button" data-copy="cn1">Sao chép caption</button><label class="done"><input type="checkbox" id="dn1" data-done="2026-12-03-n1"> Đã đăng</label></div></article>
+<article class="card" id="mg10"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 5/16</span><span class="time">Đăng 10:30</span><span class="code">HC1203-G10</span><span class="src">Olive Young</span><span class="won">6 mẫu</span></div>
+<img src="anh_g10.jpg?v=mx6aa1kj" alt="Trang điểm: son • cushion • má hồng ảnh 1" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_g10" data-save="anh_g10.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+<details class="le"><summary>Ảnh lẻ từng mẫu (6 ảnh, đăng thêm nếu muốn)</summary><button type="button" class="save" data-name="heechan_g10_le" data-save="anh_10.jpg?v=mx6aa1kj anh_11.jpg?v=mx6aa1kj anh_12.jpg?v=mx6aa1kj anh_13.jpg?v=mx6aa1kj anh_14.jpg?v=mx6aa1kj anh_15.jpg?v=mx6aa1kj">⬇️ Lưu 6 ảnh lẻ</button><div class="thumbs"><img src="anh_10.jpg?v=mx6aa1kj" alt="Son bóng 3D Volume Gloss" loading="lazy" width="1080" height="1350"><img src="anh_11.jpg?v=mx6aa1kj" alt="Cushion Black kèm lõi thay" loading="lazy" width="1080" height="1350"><img src="anh_12.jpg?v=mx6aa1kj" alt="Cushion nâng tông Blossom SPF50+ (kèm lõi)" loading="lazy" width="1080" height="1350"><img src="anh_13.jpg?v=mx6aa1kj" alt="Son tint Ink Mood Glowy" loading="lazy" width="1080" height="1350"><img src="anh_14.jpg?v=mx6aa1kj" alt="Má hồng Cheek Pop" loading="lazy" width="1080" height="1350"><img src="anh_15.jpg?v=mx6aa1kj" alt="Bút tạo khối Artclass by Rodin (set đôi)" loading="lazy" width="1080" height="1350"></div></details>
+<textarea id="cg10" readonly rows="14">🔥 TRANG ĐIỂM: SON • CUSHION • MÁ HỒNG • GIẢM TỚI 43% 🔥
+
+1. Son bóng 3D Volume Gloss (-34%): 290.000đ
+2. Cushion Black kèm lõi thay (-32%): 575.000đ
+3. Cushion nâng tông Blossom SPF50+ (kèm lõi) (-43%): 705.000đ
+4. Son tint Ink Mood Glowy (-38%): 195.000đ
+5. Má hồng Cheek Pop (-31%): 555.000đ
+6. Bút tạo khối Artclass by Rodin (set đôi) (-33%): 370.000đ
+
+💰 Giá đã gồm ship về VN
+💬 Inbox số món để đặt • Mã HC1203-G10
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #hànghànchínhhãng #fwee</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> 1. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005076" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005076</a><br>2. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000253122" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000253122</a><br>3. Musinsa – <a href="https://www.musinsa.com/products/6234823" target="_blank" rel="noopener">musinsa.com/products/6234823</a><br>4. Musinsa – <a href="https://www.musinsa.com/products/2396304" target="_blank" rel="noopener">musinsa.com/products/2396304</a><br>5. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000158991" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000158991</a><br>6. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238890" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238890</a></div>
+<div class="row"><button type="button" data-copy="cg10">Sao chép caption</button><label class="done"><input type="checkbox" id="dg10" data-done="2026-12-03-g10"> Đã đăng</label></div></article>
+<article class="card" id="m02"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 6/16</span><span class="time">Đăng 11:15</span><span class="code">HC1203-02</span><span class="src">Olive Young</span><span class="won">35,500₩ • Vừa</span></div>
+<img src="anh_02.jpg?v=mx6aa1kj" alt="Dong-A Kem mờ thâm Pro Cream 75ml" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_02" data-save="anh_02.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c02" readonly rows="9">🔥 SALE -51% 🔥
+Dong-A Kem mờ thâm Pro Cream 75ml
+Kem dưỡng hỗ trợ mờ thâm, đều màu da của dược Dong-A. Giảm 51% trong ngày.
+
+💰 810.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-02
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #donga</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005216" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005216</a></div>
+<div class="row"><button type="button" data-copy="c02">Sao chép caption</button><label class="done"><input type="checkbox" id="d02" data-done="2026-12-03-02"> Đã đăng</label></div></article>
+<article class="card" id="m01"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 7/16</span><span class="time">Đăng 12:00</span><span class="code">HC1203-01</span><span class="src">Musinsa</span><span class="won">9,900₩ • Nhỏ</span></div>
+<img src="anh_01.jpg?v=mx6aa1kj" alt="Clio Set 3 son bút Butter Balm Crayon" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_01" data-save="anh_01.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c01" readonly rows="9">🔥 SALE -82% 🔥
+Clio Set 3 son bút Butter Balm Crayon
+Son bút dưỡng có màu mềm môi, set 3 cây tặng kèm tẩy trang mini. Giảm tới 82%.
+
+💰 255.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-01
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #clio</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Musinsa – <a href="https://www.musinsa.com/products/5093486" target="_blank" rel="noopener">musinsa.com/products/5093486</a></div>
+<div class="row"><button type="button" data-copy="c01">Sao chép caption</button><label class="done"><input type="checkbox" id="d01" data-done="2026-12-03-01"> Đã đăng</label></div></article>
+<article class="card" id="mg24"><div class="meta"><span class="gl">Giày, túi & thời trang</span><span class="num">Bài 8/16</span><span class="time">Đăng 12:30</span><span class="code">HC1203-G24</span><span class="src">Musinsa</span><span class="won">10 mẫu</span></div>
+<img src="anh_g24_1.jpg?v=mx6aa1kj" alt="Adidas Handball • Hamburg • SL 72 ảnh 1" loading="lazy" width="1080" height="1350"><img src="anh_g24_2.jpg?v=mx6aa1kj" alt="Adidas Handball • Hamburg • SL 72 ảnh 2" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_g24" data-save="anh_g24_1.jpg?v=mx6aa1kj anh_g24_2.jpg?v=mx6aa1kj">⬇️ Lưu cả 2 ảnh</button>
+<details class="le"><summary>Ảnh lẻ từng mẫu (10 ảnh, đăng thêm nếu muốn)</summary><button type="button" class="save" data-name="heechan_g24_le" data-save="anh_24.jpg?v=mx6aa1kj anh_25.jpg?v=mx6aa1kj anh_26.jpg?v=mx6aa1kj anh_27.jpg?v=mx6aa1kj anh_28.jpg?v=mx6aa1kj anh_29.jpg?v=mx6aa1kj anh_30.jpg?v=mx6aa1kj anh_31.jpg?v=mx6aa1kj anh_32.jpg?v=mx6aa1kj anh_33.jpg?v=mx6aa1kj">⬇️ Lưu 10 ảnh lẻ</button><div class="thumbs"><img src="anh_24.jpg?v=mx6aa1kj" alt="Handball Spezial xanh lá vàng" loading="lazy" width="1080" height="1350"><img src="anh_25.jpg?v=mx6aa1kj" alt="Handball Spezial navy cam" loading="lazy" width="1080" height="1350"><img src="anh_26.jpg?v=mx6aa1kj" alt="Hamburg trắng xanh da trời" loading="lazy" width="1080" height="1350"><img src="anh_27.jpg?v=mx6aa1kj" alt="Hamburg cam xanh lá" loading="lazy" width="1080" height="1350"><img src="anh_28.jpg?v=mx6aa1kj" alt="Country OG xanh dương" loading="lazy" width="1080" height="1350"><img src="anh_29.jpg?v=mx6aa1kj" alt="SL 72 OG đỏ hồng" loading="lazy" width="1080" height="1350"><img src="anh_30.jpg?v=mx6aa1kj" alt="Tischtennis" loading="lazy" width="1080" height="1350"><img src="anh_31.jpg?v=mx6aa1kj" alt="Rivalry Lux Low be" loading="lazy" width="1080" height="1350"><img src="anh_32.jpg?v=mx6aa1kj" alt="Nora trắng xanh lá" loading="lazy" width="1080" height="1350"><img src="anh_33.jpg?v=mx6aa1kj" alt="Boot Adiform Superstar Winter kem đen" loading="lazy" width="1080" height="1350"></div></details>
+<textarea id="cg24" readonly rows="18">🔥 ADIDAS HANDBALL • HAMBURG • SL 72 • GIẢM TỚI 60% 🔥
+
+1. Handball Spezial xanh lá vàng (-50%): 1.735.000đ
+2. Handball Spezial navy cam (-50%): 1.735.000đ
+3. Hamburg trắng xanh da trời (-50%): 1.845.000đ
+4. Hamburg cam xanh lá (-50%): 1.735.000đ
+5. Country OG xanh dương (-50%): 1.735.000đ
+6. SL 72 OG đỏ hồng (-50%): 1.630.000đ
+7. Tischtennis (-60%): 1.370.000đ
+8. Rivalry Lux Low be (-50%): 1.630.000đ
+9. Nora trắng xanh lá (-50%): 1.420.000đ
+10. Boot Adiform Superstar Winter kem đen (-50%): 1.845.000đ
+
+💰 Giá đã gồm ship về VN
+💬 Inbox số mẫu + size để đặt • Mã HC1203-G24
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #hànghànchínhhãng #adidas</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> 1. Musinsa – <a href="https://www.musinsa.com/products/4414680" target="_blank" rel="noopener">musinsa.com/products/4414680</a><br>2. Musinsa – <a href="https://www.musinsa.com/products/4414681" target="_blank" rel="noopener">musinsa.com/products/4414681</a><br>3. Musinsa – <a href="https://www.musinsa.com/products/4865714" target="_blank" rel="noopener">musinsa.com/products/4865714</a><br>4. Musinsa – <a href="https://www.musinsa.com/products/4308752" target="_blank" rel="noopener">musinsa.com/products/4308752</a><br>5. Musinsa – <a href="https://www.musinsa.com/products/4415141" target="_blank" rel="noopener">musinsa.com/products/4415141</a><br>6. Musinsa – <a href="https://www.musinsa.com/products/4336052" target="_blank" rel="noopener">musinsa.com/products/4336052</a><br>7. Musinsa – <a href="https://www.musinsa.com/products/5038732" target="_blank" rel="noopener">musinsa.com/products/5038732</a><br>8. Musinsa – <a href="https://www.musinsa.com/products/4501464" target="_blank" rel="noopener">musinsa.com/products/4501464</a><br>9. Musinsa – <a href="https://www.musinsa.com/products/4485596" target="_blank" rel="noopener">musinsa.com/products/4485596</a><br>10. Musinsa – <a href="https://www.musinsa.com/products/4593632" target="_blank" rel="noopener">musinsa.com/products/4593632</a></div>
+<div class="row"><button type="button" data-copy="cg24">Sao chép caption</button><label class="done"><input type="checkbox" id="dg24" data-done="2026-12-03-g24"> Đã đăng</label></div></article>
+<article class="card" id="m23"><div class="meta"><span class="gl">Giày, túi & thời trang</span><span class="num">Bài 9/16</span><span class="time">Đăng 13:30</span><span class="code">HC1203-23</span><span class="src">Musinsa</span><span class="won">86,990₩ • Cồng kềnh</span></div>
+<img src="anh_23.jpg?v=mx6aa1kj" alt="Adidas Gazelle Indoor hồng kem" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_23" data-save="anh_23.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c23" readonly rows="9">🔥 SALE -45% 🔥
+Adidas Gazelle Indoor hồng kem
+Mẫu Gazelle Indoor đang hot, màu hồng kem dễ phối. Giảm 45%.
+
+💰 2.120.000đ (đã gồm ship về VN)
+💬 Inbox size để đặt • Mã HC1203-23
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #giàyhànquốc #adidas</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Musinsa – <a href="https://www.musinsa.com/products/5005263" target="_blank" rel="noopener">musinsa.com/products/5005263</a></div>
+<div class="row"><button type="button" data-copy="c23">Sao chép caption</button><label class="done"><input type="checkbox" id="d23" data-done="2026-12-03-23"> Đã đăng</label></div></article>
+<article class="card" id="m06"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 10/16</span><span class="time">Đăng 14:15</span><span class="code">HC1203-06</span><span class="src">Olive Young</span><span class="won">19,500₩ • Vừa</span></div>
+<img src="anh_06.jpg?v=mx6aa1kj" alt="Goodal Kem chống nắng diếp cá Heartleaf 40ml x3" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_06" data-save="anh_06.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c06" readonly rows="9">🔥 SALE -35% 🔥
+Goodal Kem chống nắng diếp cá Heartleaf 40ml x3
+Kem chống nắng dịu nhẹ cho da nhạy cảm, set 3 tuýp.
+
+💰 470.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-06
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #goodal</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000219553" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000219553</a></div>
+<div class="row"><button type="button" data-copy="c06">Sao chép caption</button><label class="done"><input type="checkbox" id="d06" data-done="2026-12-03-06"> Đã đăng</label></div></article>
+<article class="card" id="m09"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 11/16</span><span class="time">Đăng 15:00</span><span class="code">HC1203-09</span><span class="src">Olive Young</span><span class="won">25,900₩ • Vừa</span></div>
+<img src="anh_09.jpg?v=mx6aa1kj" alt="Medicube Pad Zero Pore / PDRN / Vita C 1+1 refill" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_09" data-save="anh_09.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c09" readonly rows="9">🔥 SALE -22% 🔥
+Medicube Pad Zero Pore / PDRN / Vita C 1+1 refill
+Pad lau da bán chạy nhất của Medicube, mua 1 tặng 1 refill. Có 3 loại.
+
+💰 605.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-09
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #medicube</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255682" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255682</a></div>
+<div class="row"><button type="button" data-copy="c09">Sao chép caption</button><label class="done"><input type="checkbox" id="d09" data-done="2026-12-03-09"> Đã đăng</label></div></article>
+<article class="card" id="m05"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 12/16</span><span class="time">Đăng 19:30</span><span class="code">HC1203-05</span><span class="src">Olive Young</span><span class="won">32,400₩ • Vừa</span></div>
+<img src="anh_05.jpg?v=mx6aa1kj" alt="Torriden Serum Dive-in Hyaluronic 50ml (set kèm refill)" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_05" data-save="anh_05.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c05" readonly rows="9">⭐ TOP 6 BÁN CHẠY • GIẢM 35% ⭐
+Torriden Serum Dive-in Hyaluronic 50ml (set kèm refill)
+Serum cấp nước bán chạy nhất Torriden. Set gồm chai 50ml + 2 refill 50ml + 2 mini 20ml + kem 20ml.
+
+💰 745.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-05
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #torriden</textarea>
+<div class="nguon"><b>Hạn sale (chỉ m xem):</b> Chỉ hôm nay 03/12<br><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005333" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005333</a></div>
+<div class="row"><button type="button" data-copy="c05">Sao chép caption</button><label class="done"><input type="checkbox" id="d05" data-done="2026-12-03-05"> Đã đăng</label></div></article>
+<article class="card" id="m03"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 13/16</span><span class="time">Đăng 20:00</span><span class="code">HC1203-03</span><span class="src">Olive Young</span><span class="won">24,900₩ • Vừa</span></div>
+<img src="anh_03.jpg?v=mx6aa1kj" alt="Medicube Ampoule PDRN Pink Peptide 50ml (set 110ml)" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_03" data-save="anh_03.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c03" readonly rows="9">⭐ TOP 13 BÁN CHẠY • GIẢM 50% ⭐
+Medicube Ampoule PDRN Pink Peptide 50ml (set 110ml)
+Ampoule PDRN cấp ẩm, da căng bóng. Set dung tích lớn bản giới hạn.
+
+💰 585.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-03
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #medicube</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003919" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003919</a></div>
+<div class="row"><button type="button" data-copy="c03">Sao chép caption</button><label class="done"><input type="checkbox" id="d03" data-done="2026-12-03-03"> Đã đăng</label></div></article>
+<article class="card" id="m04"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 14/16</span><span class="time">Đăng 20:30</span><span class="code">HC1203-04</span><span class="src">Olive Young</span><span class="won">32,900₩ • Vừa</span></div>
+<img src="anh_04.jpg?v=mx6aa1kj" alt="d'Alba Xịt khoáng serum First Spray Peptide 100ml x2" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_04" data-save="anh_04.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+
+<textarea id="c04" readonly rows="9">⭐ TOP 20 BÁN CHẠY • GIẢM 45% ⭐
+d'Alba Xịt khoáng serum First Spray Peptide 100ml x2
+Xịt serum nổi tiếng của d'Alba, set 2 chai kèm kem 10g.
+
+💰 755.000đ (đã gồm ship về VN)
+💬 Inbox để đặt • Mã HC1203-04
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #mỹphẩmhàn #dalba</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004341" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004341</a></div>
+<div class="row"><button type="button" data-copy="c04">Sao chép caption</button><label class="done"><input type="checkbox" id="d04" data-done="2026-12-03-04"> Đã đăng</label></div></article>
+<article class="card" id="mg34"><div class="meta"><span class="gl">Giày, túi & thời trang</span><span class="num">Bài 15/16</span><span class="time">Đăng 21:00</span><span class="code">HC1203-G34</span><span class="src">Musinsa</span><span class="won">10 mẫu</span></div>
+<img src="anh_g34_1.jpg?v=mx6aa1kj" alt="Vans • Converse • Puma ảnh 1" loading="lazy" width="1080" height="1350"><img src="anh_g34_2.jpg?v=mx6aa1kj" alt="Vans • Converse • Puma ảnh 2" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_g34" data-save="anh_g34_1.jpg?v=mx6aa1kj anh_g34_2.jpg?v=mx6aa1kj">⬇️ Lưu cả 2 ảnh</button>
+<details class="le"><summary>Ảnh lẻ từng mẫu (10 ảnh, đăng thêm nếu muốn)</summary><button type="button" class="save" data-name="heechan_g34_le" data-save="anh_34.jpg?v=mx6aa1kj anh_35.jpg?v=mx6aa1kj anh_36.jpg?v=mx6aa1kj anh_37.jpg?v=mx6aa1kj anh_38.jpg?v=mx6aa1kj anh_39.jpg?v=mx6aa1kj anh_40.jpg?v=mx6aa1kj anh_41.jpg?v=mx6aa1kj anh_42.jpg?v=mx6aa1kj anh_43.jpg?v=mx6aa1kj">⬇️ Lưu 10 ảnh lẻ</button><div class="thumbs"><img src="anh_34.jpg?v=mx6aa1kj" alt="Authentic Cordura xanh navy" loading="lazy" width="1080" height="1350"><img src="anh_35.jpg?v=mx6aa1kj" alt="Old Skool da lộn nâu" loading="lazy" width="1080" height="1350"><img src="anh_36.jpg?v=mx6aa1kj" alt="Old Skool xanh dương" loading="lazy" width="1080" height="1350"><img src="anh_37.jpg?v=mx6aa1kj" alt="Authentic Lowpro đỏ đô" loading="lazy" width="1080" height="1350"><img src="anh_38.jpg?v=mx6aa1kj" alt="Authentic Lowpro da lộn trắng kem" loading="lazy" width="1080" height="1350"><img src="anh_39.jpg?v=mx6aa1kj" alt="Mary Jane Creeper đen" loading="lazy" width="1080" height="1350"><img src="anh_40.jpg?v=mx6aa1kj" alt="ComfyCush One caro" loading="lazy" width="1080" height="1350"><img src="anh_41.jpg?v=mx6aa1kj" alt="Chuck 70 Crochet hồng đào" loading="lazy" width="1080" height="1350"><img src="anh_42.jpg?v=mx6aa1kj" alt="Clyde Vintage trắng kem" loading="lazy" width="1080" height="1350"><img src="anh_43.jpg?v=mx6aa1kj" alt="Star SD trắng ngà đế gum" loading="lazy" width="1080" height="1350"></div></details>
+<textarea id="cg34" readonly rows="18">🔥 VANS • CONVERSE • PUMA • GIẢM TỚI 62% 🔥
+
+1. Authentic Cordura xanh navy (-49%): 1.185.000đ
+2. Old Skool da lộn nâu (-49%): 1.185.000đ
+3. Old Skool xanh dương (-49%): 1.185.000đ
+4. Authentic Lowpro đỏ đô (-41%): 1.145.000đ
+5. Authentic Lowpro da lộn trắng kem (-41%): 1.145.000đ
+6. Mary Jane Creeper đen (-40%): 1.355.000đ
+7. ComfyCush One caro (-49%): 1.460.000đ
+8. Chuck 70 Crochet hồng đào (-62%): 1.120.000đ
+9. Clyde Vintage trắng kem (-50%): 1.845.000đ
+10. Star SD trắng ngà đế gum (-50%): 1.845.000đ
+
+💰 Giá đã gồm ship về VN
+💬 Inbox số mẫu + size để đặt • Mã HC1203-G34
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #hànghànchínhhãng #vans</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> 1. Musinsa – <a href="https://www.musinsa.com/products/4598681" target="_blank" rel="noopener">musinsa.com/products/4598681</a><br>2. Musinsa – <a href="https://www.musinsa.com/products/4603711" target="_blank" rel="noopener">musinsa.com/products/4603711</a><br>3. Musinsa – <a href="https://www.musinsa.com/products/4517599" target="_blank" rel="noopener">musinsa.com/products/4517599</a><br>4. Musinsa – <a href="https://www.musinsa.com/products/4594916" target="_blank" rel="noopener">musinsa.com/products/4594916</a><br>5. Musinsa – <a href="https://www.musinsa.com/products/4300344" target="_blank" rel="noopener">musinsa.com/products/4300344</a><br>6. Musinsa – <a href="https://www.musinsa.com/products/4522444" target="_blank" rel="noopener">musinsa.com/products/4522444</a><br>7. Musinsa – <a href="https://www.musinsa.com/products/2233180" target="_blank" rel="noopener">musinsa.com/products/2233180</a><br>8. Musinsa – <a href="https://www.musinsa.com/products/5803332" target="_blank" rel="noopener">musinsa.com/products/5803332</a><br>9. Musinsa – <a href="https://www.musinsa.com/products/4222882" target="_blank" rel="noopener">musinsa.com/products/4222882</a><br>10. Musinsa – <a href="https://www.musinsa.com/products/3811279" target="_blank" rel="noopener">musinsa.com/products/3811279</a></div>
+<div class="row"><button type="button" data-copy="cg34">Sao chép caption</button><label class="done"><input type="checkbox" id="dg34" data-done="2026-12-03-g34"> Đã đăng</label></div></article>
+<article class="card" id="mg19"><div class="meta"><span class="gl">Mỹ phẩm</span><span class="num">Bài 16/16</span><span class="time">Đăng 21:30</span><span class="code">HC1203-G19</span><span class="src">Olive Young</span><span class="won">4 mẫu</span></div>
+<img src="anh_g19.jpg?v=mx6aa1kj" alt="Dưỡng ẩm mùa đông ảnh 1" loading="lazy" width="1080" height="1350">
+<button type="button" class="save" data-name="heechan_g19" data-save="anh_g19.jpg?v=mx6aa1kj">⬇️ Lưu ảnh</button>
+<details class="le"><summary>Ảnh lẻ từng mẫu (4 ảnh, đăng thêm nếu muốn)</summary><button type="button" class="save" data-name="heechan_g19_le" data-save="anh_19.jpg?v=mx6aa1kj anh_20.jpg?v=mx6aa1kj anh_21.jpg?v=mx6aa1kj anh_22.jpg?v=mx6aa1kj">⬇️ Lưu 4 ảnh lẻ</button><div class="thumbs"><img src="anh_19.jpg?v=mx6aa1kj" alt="Kem Aqua Squalane 60ml x2 (+mini)" loading="lazy" width="1080" height="1350"><img src="anh_20.jpg?v=mx6aa1kj" alt="Toner Aqua Oasis 300ml + 210ml" loading="lazy" width="1080" height="1350"><img src="anh_21.jpg?v=mx6aa1kj" alt="Ampoule Real Hyaluronic Blue 100 75ml x2" loading="lazy" width="1080" height="1350"><img src="anh_22.jpg?v=mx6aa1kj" alt="Kem Atobarrier 365 80ml (+son dưỡng)" loading="lazy" width="1080" height="1350"></div></details>
+<textarea id="cg19" readonly rows="12">🔥 DƯỠNG ẨM MÙA ĐÔNG • GIẢM TỚI 51% 🔥
+
+1. Kem Aqua Squalane 60ml x2 (+mini) (-51%): 500.000đ
+2. Toner Aqua Oasis 300ml + 210ml (-34%): 780.000đ
+3. Ampoule Real Hyaluronic Blue 100 75ml x2 (-38%): 715.000đ
+4. Kem Atobarrier 365 80ml (+son dưỡng) (-25%): 580.000đ
+
+💰 Giá đã gồm ship về VN
+💬 Inbox số món để đặt • Mã HC1203-G19
+📦 Ship nội địa 15k tính riêng
+
+#orderhànquốc #hànghànchínhhãng #snature</textarea>
+<div class="nguon"><b>Nguồn (chỉ m xem, không đưa khách):</b> 1. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003698" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003698</a><br>2. Musinsa – <a href="https://www.musinsa.com/products/4862170" target="_blank" rel="noopener">musinsa.com/products/4862170</a><br>3. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005467" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005467</a><br>4. Olive Young – <a href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778" target="_blank" rel="noopener">oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778</a></div>
+<div class="row"><button type="button" data-copy="cg19">Sao chép caption</button><label class="done"><input type="checkbox" id="dg19" data-done="2026-12-03-g19"> Đã đăng</label></div></article></section>
+<section class="grp" id="chinh-sach"><h2>Chính sách shop <span>ghim lên page hoặc gửi khách khi cần</span></h2><article class="card"><b>Ảnh chính sách để ghim đầu trang</b><img src="chinh_sach.jpg?v=mx6aa1kj" alt="Chính sách shop" width="1080" height="1350"><p class="hint">Nhấn giữ ảnh → Lưu ảnh</p></article><article class="card tpl"><b>Chính sách đặt cọc</b><textarea id="chinh-sach0" readonly rows="5">📌 CỌC KHI ĐẶT HÀNG
+• Khách quen: cọc 50% tiền hàng, phần còn lại + ship 15k trả khi hàng về.
+• Khách mới lần đầu: cọc 100% tiền hàng giúp shop nha.
+Shop chỉ đặt mua bên Hàn sau khi nhận cọc.</textarea><div class="row"><button type="button" data-copy="chinh-sach0">Sao chép</button></div></article><article class="card tpl"><b>Đổi trả</b><textarea id="chinh-sach1" readonly rows="5">📌 ĐỔI TRẢ
+Hàng order mua theo yêu cầu riêng nên không đổi trả vì lý do đổi ý, không vừa size hay không hợp màu. Bạn hỏi kỹ size, màu trước khi chốt giúp shop nha.</textarea><div class="row"><button type="button" data-copy="chinh-sach1">Sao chép</button></div></article><article class="card tpl"><b>Hàng lỗi / hư hỏng khi vận chuyển</b><textarea id="chinh-sach2" readonly rows="5">📌 HÀNG LỖI, HƯ HỎNG
+Khi nhận hàng bạn quay video lúc mở hộp giúp shop. Nếu hàng lỗi do nhà sản xuất hoặc bị vỡ, móp trong lúc vận chuyển, gửi video cho shop trong 48 giờ để được hỗ trợ đổi hoặc hoàn tiền món đó.</textarea><div class="row"><button type="button" data-copy="chinh-sach2">Sao chép</button></div></article><article class="card tpl"><b>Thời gian & phí</b><textarea id="chinh-sach3" readonly rows="5">📌 THỜI GIAN, PHÍ
+• Giá đăng đã gồm cước bay Hàn → Việt.
+• Ship nội địa 15k/lần giao.
+• Hàng về khoảng 10–14 ngày sau khi chốt đơn, hàng về shop báo liền.</textarea><div class="row"><button type="button" data-copy="chinh-sach3">Sao chép</button></div></article></section><section class="grp" id="uy-tin"><h2>Bài tạo uy tín & khách quen <span>đăng xen kẽ, thay chỗ [ ]</span></h2><article class="card tpl"><b>Ảnh mua hàng tại cửa hàng</b><textarea id="uy-tin0" readonly rows="5">Hôm nay mình ra Olive Young lấy hàng cho các bạn đây 🛍️ Toàn bộ hàng mua trực tiếp tại cửa hàng/web chính hãng ở Hàn, có hoá đơn đầy đủ. Ai cần xem bill món của mình cứ inbox nha!
+(Đăng kèm: ảnh cửa hàng, giỏ hàng, hoá đơn đã che thông tin cá nhân)</textarea><div class="row"><button type="button" data-copy="uy-tin0">Sao chép</button></div></article><article class="card tpl"><b>Ảnh đóng gói</b><textarea id="uy-tin1" readonly rows="5">Đơn tuần này đã đóng gói xong, chuẩn bị bay về VN ✈️ Mỹ phẩm được bọc chống sốc, giày giữ nguyên hộp. Cảm ơn mọi người đã tin tưởng shop ❤️
+(Đăng kèm: ảnh thùng hàng, hàng xếp gọn trước khi đóng)</textarea><div class="row"><button type="button" data-copy="uy-tin1">Sao chép</button></div></article><article class="card tpl"><b>Xin phản hồi khách</b><textarea id="uy-tin2" readonly rows="5">Cảm ơn bạn đã nhận hàng nha ❤️ Nếu bạn ưng thì chụp giúp shop 1 tấm ảnh món hàng (hoặc ảnh đang dùng) kèm vài dòng cảm nhận nhé. Shop xin phép đăng vào album phản hồi, có tặng mã giảm giá cho lần mua sau ạ.</textarea><div class="row"><button type="button" data-copy="uy-tin2">Sao chép</button></div></article><article class="card tpl"><b>Album phản hồi</b><textarea id="uy-tin3" readonly rows="5">💌 PHẢN HỒI TỪ KHÁCH THÁNG NÀY
+Cảm ơn tất cả mọi người đã ủng hộ shop! Đây là ảnh khách gửi sau khi nhận hàng (đã xin phép). Bạn nào muốn được tư vấn như các bạn ấy cứ inbox nha.
+(Đăng kèm: ảnh/tin nhắn khách thật đã gửi, che tên)</textarea><div class="row"><button type="button" data-copy="uy-tin3">Sao chép</button></div></article><article class="card tpl"><b>Mời vào nhóm Zalo khách quen</b><textarea id="uy-tin4" readonly rows="5">Bạn ơi, shop có nhóm Zalo riêng cho khách quen, deal hot mỗi ngày báo trong nhóm trước khi đăng page, có món số lượng ít chỉ mở trong nhóm thôi. Bạn vào nhóm nha: [link nhóm Zalo] ❤️</textarea><div class="row"><button type="button" data-copy="uy-tin4">Sao chép</button></div></article><article class="card tpl"><b>Ưu đãi khách quen</b><textarea id="uy-tin5" readonly rows="5">🎁 Cảm ơn bạn đã quay lại mua lần thứ [số lần]! Đơn này shop tặng bạn [quà nhỏ: mặt nạ / giảm 20k] nha. Mua từ lần thứ 3 trở đi luôn có quà kèm theo ạ.</textarea><div class="row"><button type="button" data-copy="uy-tin5">Sao chép</button></div></article></section><section class="grp" id="mau-tra-loi"><h2>Mẫu trả lời khách <span>bấm để sao chép, sửa chỗ [ ]</span></h2><article class="card tpl"><b>Báo giá</b><textarea id="t0" readonly rows="3">Dạ món này giá [giá] ạ, đã gồm cước bay từ Hàn về VN, chưa gồm ship nội địa 15k. Bạn lấy mấy cái để mình lên đơn nha ❤️</textarea><div class="row"><button type="button" data-copy="t0">Sao chép</button></div></article><article class="card tpl"><b>Xin cọc</b><textarea id="t1" readonly rows="3">Dạ để chốt đơn bạn cọc giúp mình 50% tiền hàng nha (khách mua lần đầu cọc 100% ạ), phần còn lại cộng ship 15k thanh toán khi hàng về tới VN. Mình gửi thông tin chuyển khoản ngay đây.</textarea><div class="row"><button type="button" data-copy="t1">Sao chép</button></div></article><article class="card tpl"><b>Thời gian hàng về</b><textarea id="t2" readonly rows="3">Dạ hàng order trực tiếp từ Hàn nên khoảng 10–14 ngày sau khi chốt đơn là về tới VN ạ. Hàng về là mình báo bạn liền nha.</textarea><div class="row"><button type="button" data-copy="t2">Sao chép</button></div></article><article class="card tpl"><b>Phí ship</b><textarea id="t3" readonly rows="3">Dạ ship nội địa 15k/lần giao ạ, bạn gộp nhiều món giao cùng lúc vẫn chỉ 15k thôi nha.</textarea><div class="row"><button type="button" data-copy="t3">Sao chép</button></div></article><article class="card tpl"><b>Hỏi size / màu</b><textarea id="t4" readonly rows="3">Dạ bạn cho mình xin size (cỡ chân cm hoặc size EU) / màu bạn thích để mình check hàng giúp nha.</textarea><div class="row"><button type="button" data-copy="t4">Sao chép</button></div></article><article class="card tpl"><b>Hết deal</b><textarea id="t5" readonly rows="3">Dạ deal này vừa hết hạn rồi ạ 😢 Giá hiện tại là [giá mới]. Bạn muốn mình báo khi món này sale lại không ạ?</textarea><div class="row"><button type="button" data-copy="t5">Sao chép</button></div></article><article class="card tpl"><b>Chốt đơn xong</b><textarea id="t6" readonly rows="3">Dạ mình nhận cọc rồi nha, cảm ơn bạn nhiều ❤️ Đơn của bạn: [món] x[số lượng]. Hàng về mình nhắn bạn liền ạ.</textarea><div class="row"><button type="button" data-copy="t6">Sao chép</button></div></article></section>
+</div>
+<script>
+// Nút Lưu ảnh → vào THƯ VIỆN ẢNH: 1) bảng chia sẻ (chọn "Lưu hình ảnh") 2) mở ảnh riêng ở tab mới 3) khung xem ảnh to trong trang để nhấn giữ → "Thêm vào Ảnh". Lưu vào Tệp chỉ là lựa chọn phụ.
+let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>dl=d).catch(()=>{})}catch(_){}
+const canShareFiles=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]}))}catch(_){return false}})();
+const getFiles=(urls,name)=>Promise.all(urls.map(async(u,i)=>{const bl=await (await fetch(u)).blob();return new File([bl],name+(urls.length>1?'_'+(i+1):'')+'.jpg',{type:'image/jpeg'})}));
+function viewer(urls,name){let v=document.getElementById('viewer');if(v)v.remove();v=document.createElement('div');v.id='viewer';
+ v.innerHTML='<div class="vbar"><b>Nhấn giữ từng ảnh → chọn “Thêm vào Ảnh” / “Lưu hình ảnh”</b><button type="button" class="vclose">Đóng ✕</button></div>';
+ for(const u of urls){const im=document.createElement('img');im.src=u;im.alt='Ảnh bài đăng';v.appendChild(im)}
+ if(dl){const b=document.createElement('button');b.type='button';b.className='vfiles';b.textContent='Hoặc lưu vào Tệp (Files)';b.onclick=async()=>{try{for(const f of await getFiles(urls,name))await dl.save({filename:f.name,data:f});b.textContent='Đã lưu vào Tệp ✓'}catch(_){b.textContent='Không lưu được'}};v.appendChild(b)}
+ v.querySelector('.vclose').onclick=()=>v.remove();document.body.appendChild(v);v.scrollTop=0}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const urls=b.dataset.save.split(' ').filter(Boolean),name=b.dataset.name||'heechan';const lab=b.dataset.l||(b.dataset.l=b.textContent);
+ if(canShareFiles){b.textContent='Đang mở…';try{const files=await getFiles(urls,name);await navigator.share({files});b.textContent=lab;return}catch(err){b.textContent=lab;if(err&&err.name==='AbortError')return}}
+ if(urls.length===1){let w=null;try{w=window.open(urls[0],'_blank')}catch(_){}if(w)return}
+ viewer(urls,name)});
+</script>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy);b.dataset.label=b.dataset.label||b.textContent;
+try{await navigator.clipboard.writeText(t.value);b.textContent='Đã sao chép ✓'}catch(_){t.focus();t.select();t.setSelectionRange(0,t.value.length);b.textContent='Đã chọn chữ, bấm Sao chép'}const orig=b.dataset.label||(b.dataset.label=b.textContent);setTimeout(()=>b.textContent=b.dataset.label,2500)});
+document.querySelectorAll('[data-done]').forEach(c=>{const k='oy-'+c.dataset.done;try{c.checked=localStorage.getItem(k)==='1'}catch(_){}
+const card=c.closest('.card');card.classList.toggle('is-done',c.checked);c.addEventListener('change',()=>{card.classList.toggle('is-done',c.checked);try{localStorage.setItem(k,c.checked?'1':'0')}catch(_){}})});
+</script>
+</body></html>
