@@ -70,7 +70,7 @@ dialog::backdrop{background:#0008}.dlg{padding:16px}.dlg h2{display:flex;justify
 const KEY='heechan_ql_v1',VER=1;
 const SIZES={'Nhỏ':.1,'Vừa':.3,'Lớn':.8,'Cồng kềnh':1.5};
 const STATUS=['Chờ mua','Đã mua','Đã về','Đã giao','Huỷ'];
-const DEF_SET={rate:19.3,cuoc100g:18000,minCuoc:25000,round:5000,shipVN:15000,realWonKg:7000,parcelWon:6000,perParcel:10,theme:''};
+const DEF_SET={rate:19.3,cuoc100g:18000,minCuoc:25000,round:5000,shipVN:15000,realWonKg:7000,parcelWon:6000,perParcel:10,theme:'',rateAuto:true,rateDate:''};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vnd=n=>Math.round(n||0).toLocaleString('vi-VN')+'đ';
@@ -140,7 +140,7 @@ function rCalc(){
     const b=w*S.rate,l=laiOf(w,b),cu=cuocOf(kg),p=priceOf(w,kg),cost=costOf(w,kg),pr=p-cost;
     $('#cOut').innerHTML=`<div class="muted">Giá bán / món (đã gồm ship về VN)</div><div class="big">${vnd(p)}</div>
     ${q>1?`<div style="font-weight:700">${q} món: ${vnd(p*q)}</div>`:''}
-    <div class="mt"><div class="kv"><span>Tiền hàng ${won(w)} × ${S.rate}</span><b>${vnd(b)}</b></div>
+    <div class="muted mt">Tính theo tỉ giá hôm nay ${S.rate}${S.rateAuto&&S.rateDate?' (Naver '+ddmm(S.rateDate)+')':S.rateAuto?'':' (tự nhập)'}</div><div class="mt"><div class="kv"><span>Tiền hàng ${won(w)} × ${S.rate}</span><b>${vnd(b)}</b></div>
     <div class="kv"><span>Cước báo khách (${kg}kg)</span><b>${vnd(cu)}</b></div>
     <div class="kv"><span>Lãi theo bảng</span><b>${vnd(l)}</b></div>
     <div class="kv"><span>Tiền gốc thật (hàng + cước + phí kiện)</span><b>${vnd(cost)}</b></div>
@@ -343,7 +343,8 @@ function rMoney(){
 /* ---------- Cài đặt ---------- */
 function rSet(){const S=D.set;
   $('#app').innerHTML=`<div class="card"><h3>Cách tính giá</h3>
-  <div class="row"><div><label>Tỉ giá (đ/₩)</label><input id="sRate" inputmode="decimal" value="${S.rate}"></div><div><label>Cước báo khách /100g</label><input id="sC" inputmode="numeric" value="${S.cuoc100g}"></div></div>
+  <label>Tỉ giá</label><div class="seg" id="sRA"><button data-v="1" class="${S.rateAuto?'on':''}">Tự động (Naver mỗi ngày)</button><button data-v="0" class="${S.rateAuto?'':'on'}">Tự nhập</button></div>
+  <div class="row mt"><div><label>Tỉ giá (đ/₩)${S.rateAuto&&S.rateDate?' • Naver '+ddmm(S.rateDate):''}</label><input id="sRate" inputmode="decimal" value="${S.rate}" ${S.rateAuto?'disabled':''}></div><div><label>Cước báo khách /100g</label><input id="sC" inputmode="numeric" value="${S.cuoc100g}"></div></div>
   <div class="row mt"><div><label>Cước tối thiểu/món</label><input id="sMin" inputmode="numeric" value="${S.minCuoc}"></div><div><label>Làm tròn lên</label><input id="sR" inputmode="numeric" value="${S.round}"></div></div>
   <div class="row mt"><div><label>Ship VN mặc định</label><input id="sSh" inputmode="numeric" value="${S.shipVN}"></div><div></div></div>
   <div class="muted mt">Lãi: dưới 20.000₩ cố định 35k • 20.000–99.999₩ 10% (ít nhất 35k) • từ 100.000₩ 6% (ít nhất 192k)</div></div>
@@ -356,8 +357,9 @@ function rSet(){const S=D.set;
   <div class="card"><h3>Giao diện</h3><div class="seg" id="sTh"><button data-v="">Theo máy</button><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div></div>`;
   document.querySelectorAll('#sTh button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.theme||'')));
   $('#sTh').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.v;applyTheme();save();rSet()};
+  $('#sRA').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rateAuto=b.dataset.v==='1';save();if(S.rateAuto)loadRate().then(rSet);else rSet()};
   $('#sSave').onclick=()=>{const v=(id,min)=>{const n=num($(id).value);return n>0?n:min};
-    S.rate=v('#sRate',S.rate);S.cuoc100g=v('#sC',S.cuoc100g);S.minCuoc=v('#sMin',S.minCuoc);S.round=v('#sR',S.round);S.shipVN=num($('#sSh').value);
+    if(!S.rateAuto)S.rate=v('#sRate',S.rate);S.cuoc100g=v('#sC',S.cuoc100g);S.minCuoc=v('#sMin',S.minCuoc);S.round=v('#sR',S.round);S.shipVN=num($('#sSh').value);
     S.realWonKg=v('#sW',S.realWonKg);S.parcelWon=num($('#sP').value);S.perParcel=v('#sN',S.perParcel);save();toast('Đã lưu cài đặt')};
   $('#sExp').onclick=()=>{const b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='heechan_quanly_'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
   $('#sImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.orders))throw 0;
@@ -370,7 +372,9 @@ function applyTheme(){const t=D.set.theme;if(t)document.documentElement.dataset.
 D=load();save();applyTheme();
 let t0='calc';try{t0=localStorage.getItem(KEY+'_tab')||'calc'}catch(e){}
 go(['calc','list','orders','cust','money','set'].includes(t0)?t0:'calc');
-loadPosted();
+async function loadRate(){if(!D.set.rateAuto)return;try{const r=await fetch('../rate.json?v='+Date.now(),{cache:'no-store'});const j=await r.json();const v=num(j.rate);
+  if(v>5&&v<50&&(v!==D.set.rate||j.date!==D.set.rateDate)){D.set.rate=v;D.set.rateDate=j.date||'';save();if(['calc','list','set'].includes(TAB))render()}}catch(e){}}
+loadRate();loadPosted();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
