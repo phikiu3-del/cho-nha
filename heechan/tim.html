@@ -18,10 +18,13 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left
 .st{color:var(--sale);font-weight:700;font-size:.82rem}
 </style></head><body><main>
 <h1>🔎 Tìm món, tính giá & bảng giá HeeChan</h1>
-<div class="box" id="tinh"><h2>🧮 Tính giá món chưa đăng</h2><p>Khách hỏi món ngoài bài đăng: xem giá won trên web Hàn, nhập vào đây, chọn cỡ hàng. Ra giá bán đã gồm cước về VN (chưa gồm ship nội địa 15k).</p>
+<div class="box" id="auto"><h2>🤖 Tìm món + báo giá tự động</h2><p>Khách hỏi món chưa đăng: gõ tên hãng hoặc tên món (tiếng Anh, tiếng Việt hay tiếng Hàn đều được). Trang tự tìm trong kho giá hơn 800 món bán chạy bên Hàn (cập nhật mỗi đêm), báo nơi bán, giá won và <b>giá bán cho khách</b> luôn. Đổi cỡ hàng nếu món to/nhỏ hơn.</p>
+<input id="aq" type="search" placeholder="vd: anua toner, kem chống nắng, torriden serum, 쿠션" autocomplete="off">
+<p id="anote"></p><div id="aout"></div></div>
+<div class="box" id="tinh"><h2>🧮 Tự tính giá (nhập giá won)</h2><p>Khách hỏi món ngoài bài đăng: xem giá won trên web Hàn, nhập vào đây, chọn cỡ hàng. Ra giá bán đã gồm cước về VN (chưa gồm ship nội địa 15k).</p>
 <div class="calc"><input id="cw" type="number" inputmode="numeric" placeholder="Giá won, vd 25000"><select id="cs"><option value="Nhỏ">Nhỏ ~100g (son, cushion, mặt nạ ít)</option><option value="Vừa" selected>Vừa ~300g (serum, kem, set nhỏ)</option><option value="Lớn">Lớn ~800g (chai to, set đôi lớn, túi nhỏ)</option><option value="Cồng kềnh">Cồng kềnh ~1,5kg (giày, túi to)</option></select></div>
 <div class="big" id="cout">–</div><p id="cdet"></p></div>
-<div class="box" id="timweb"><h2>🌐 Tìm món chưa đăng (theo tên hoặc ảnh)</h2><p>Gõ tên món (tên hãng + tên sản phẩm, tiếng Anh hoặc tiếng Hàn khách gửi), bấm nút để mở trang bán bên Hàn, xem giá won rồi nhập vào ô tính giá ở trên. Có ảnh mà không biết tên: bấm "Tìm bằng ảnh", chọn ảnh khách gửi.</p>
+<div class="box" id="timweb"><h2>🌐 Không có trong kho? Tìm trên web (theo tên hoặc ảnh)</h2><p>Gõ tên món (tên hãng + tên sản phẩm, tiếng Anh hoặc tiếng Hàn khách gửi), bấm nút để mở trang bán bên Hàn, xem giá won rồi nhập vào ô tính giá ở trên. Có ảnh mà không biết tên: bấm "Tìm bằng ảnh", chọn ảnh khách gửi.</p>
 <input id="wq" type="search" placeholder="vd: anua heartleaf toner, 토리든 세럼" autocomplete="off">
 <div class="calc" style="margin-top:8px"><button type="button" class="wb" data-u="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=">Olive Young</button><button type="button" class="wb" data-u="https://www.musinsa.com/search/goods?keyword=">Musinsa</button><button type="button" class="wb" data-u="https://search.shopping.naver.com/search/all?query=">Naver (so giá)</button><button type="button" class="wb" data-u="https://www.google.com/search?q=">Google</button></div>
 <div class="calc" style="margin-top:8px"><a class="wb" href="https://www.google.com/?hl=vi" target="_blank" rel="noopener">📷 Tìm bằng ảnh trong thư viện</a></div>
@@ -74,4 +77,26 @@ function bang(){const key=it=>it.url||it.code;const m=new Map();for(const it of 
   const e=document.createElement('td');e.className='n';e.textContent=vnd(gia(w,it.size));tr.append(a,c,e);return tr}))}
 document.getElementById('bq').addEventListener('input',bang);if(location.hash==='#bang')setTimeout(()=>tab(2),300);
 
+
+let cat=[];const aq=document.getElementById('aq'),aout=document.getElementById('aout'),anote=document.getElementById('anote');
+const SZO=['Nhỏ','Vừa','Lớn','Cồng kềnh'];
+function acard(it){const d=document.createElement('div');d.className='r';const im=document.createElement('img');im.loading='lazy';im.alt='';im.style.objectFit='contain';im.style.background='#fff';if(/^https:\/\//.test(it.img))im.src=it.img;
+ const w=document.createElement('div');const b=document.createElement('b');b.textContent=(it.b||it.bk)+' – '+(it.vn||it.n);
+ const s0=document.createElement('small');if(it.vn&&it.n)s0.textContent=it.n;else if(it.k&&it.src==='Olive Young')s0.textContent='🏷 '+[...new Set(it.k.toLowerCase().split(' '))].filter(x=>/[a-zà-ỹđ]/i.test(x)&&x!==x.toUpperCase()||x==='pdrn').slice(0,10).join(' ');
+ const src=document.createElement('small');src.append('📍 '+(it.src||'')+(it.cat?' • '+it.cat:'')+' • giá ngày '+(it.d||'').split('-').reverse().slice(0,2).join('/')+' ');
+ if(/^https:\/\//.test(it.u||'')){const a=document.createElement('a');a.href=it.u;a.target='_blank';a.rel='noopener';a.textContent='xem trang bán';src.append(a)}
+ const pw=document.createElement('div');pw.textContent=it.w.toLocaleString('ko-KR')+'₩'+(it.o?'  (gốc '+it.o.toLocaleString('ko-KR')+'₩, -'+Math.round(100-it.w*100/it.o)+'%)':'');
+ const k=document.createElement('div');k.className='k';const sel=document.createElement('select');sel.style.cssText='font-size:.9rem;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)';
+ SZO.forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent='Cỡ '+z;if(z===it.sz)o.selected=true;sel.append(o)});
+ const pr=document.createElement('span');pr.className='p';pr.style.fontSize='1.25rem';const upd=()=>{pr.textContent='💰 '+vnd(gia(it.w,sel.value))};sel.addEventListener('change',upd);upd();k.append(pr,sel);
+ w.append(b);if(s0.textContent)w.append(s0);w.append(pw,k);if(it.st){const st=document.createElement('small');st.className='st';st.textContent='⚠️ '+it.st;w.append(st)}w.append(src);d.append(im,w);return d}
+function ashow(){const t=norm(aq.value).replace(/\s+/g,' ').trim();if(!t){aout.replaceChildren();anote.textContent='';return}
+ const terms=t.split(' ');const sc=cat.map(it=>{let n=0;for(const x of terms)if(it._h.includes(x))n++;return [n,it]}).filter(x=>x[0]>0);
+ let full=sc.filter(x=>x[0]===terms.length).map(x=>x[1]);let note='';
+ if(!full.length){full=sc.sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1]);note=full.length?'Không thấy món khớp hết, đây là món gần giống. ':'' }
+ anote.textContent=full.length?note+'Tìm thấy '+full.length+' món'+(full.length>40?' (hiện 40 món đầu, gõ thêm chữ để lọc)':'')+'. Giá đã gồm cước về VN, chưa gồm ship nội địa 15k.':'Chưa có món này trong kho giá. Dùng mục "Tìm trên web" bên dưới (đã điền sẵn tên), xem giá won rồi nhập vào ô tự tính.';
+ if(!full.length)document.getElementById('wq').value=aq.value;
+ aout.replaceChildren(...full.slice(0,40).map(acard))}
+aq.addEventListener('input',ashow);
+fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{cat=j.items.filter(x=>x.w>0);cat.forEach(it=>it._h=norm([it.b,it.bk,it.n,it.vn,it.k,it.cat,it.src].join(' ')));anote.textContent='Kho giá: '+cat.length+' món, cập nhật '+j.date.split('-').reverse().join('/')+'.';if(aq.value)ashow()}).catch(()=>{anote.textContent='Chưa tải được kho giá, dùng mục tự tính bên dưới.'});
 </script></body></html>
