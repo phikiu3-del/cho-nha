@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Tìm bài cũ HeeChan</title>
+<title>Tìm bài & bảng giá HeeChan</title>
 <style>
 :root{--bg:#f3f8fd;--card:#fff;--fg:#1e3a5f;--muted:#5d7591;--line:#d6e6f5;--accent:#2f6fb7;--sale:#e23a52}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1b2a;--card:#16263a;--fg:#e3eefa;--muted:#9bb2cc;--line:#25405f;--accent:#7fb8e8;--sale:#ff6b81}}
@@ -10,11 +10,21 @@ a{color:var(--accent)}input{width:100%;font-size:1.05rem;padding:12px 14px;borde
 .r{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}.r img{width:84px;height:105px;object-fit:cover;border-radius:8px;flex:none}
 .k{display:flex;align-items:center;gap:6px;margin:4px 0}.k input{width:140px;font-size:.95rem;padding:6px 8px}
 .r b{display:block}.r .c{font-weight:700;color:var(--accent);font-size:.82rem}.r .p{color:var(--sale);font-weight:700}.r small{color:var(--muted);display:block;overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.box h2{font-size:1.05rem;margin:0 0 8px}
+.calc{display:flex;gap:8px;flex-wrap:wrap}.calc input{flex:1 1 150px}.calc select{flex:1 1 150px;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.big{font-size:1.6rem;font-weight:800;color:var(--sale);margin-top:8px}.tabs{display:flex;gap:6px;margin:12px 0 4px}.tabs button{flex:1;font-size:.95rem;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap}th{position:sticky;top:0;background:var(--bg)}td small{color:var(--muted)}
 </style></head><body><main>
-<h1>🔎 Tìm bài cũ HeeChan</h1>
+<h1>🔎 Tìm bài, tính giá & bảng giá HeeChan</h1>
+<div class="box" id="tinh"><h2>🧮 Tính giá món chưa đăng</h2><p>Khách hỏi món ngoài bài đăng: xem giá won trên web Hàn, nhập vào đây, chọn cỡ hàng. Ra giá bán đã gồm cước về VN (chưa gồm ship nội địa 15k).</p>
+<div class="calc"><input id="cw" type="number" inputmode="numeric" placeholder="Giá won, vd 25000"><select id="cs"><option value="Nhỏ">Nhỏ ~100g (son, cushion, mặt nạ ít)</option><option value="Vừa" selected>Vừa ~300g (serum, kem, set nhỏ)</option><option value="Lớn">Lớn ~800g (chai to, set đôi lớn, túi nhỏ)</option><option value="Cồng kềnh">Cồng kềnh ~1,5kg (giày, túi to)</option></select></div>
+<div class="big" id="cout">–</div><p id="cdet"></p></div>
+<div class="tabs"><button type="button" id="t1" class="on">🔎 Tìm bài cũ</button><button type="button" id="t2">📋 Bảng giá tất cả món</button></div>
+<div id="v1">
 <p>Gõ mã bài trên ảnh (vd HC1202-07), tên hãng hoặc tên món. Ra giá lúc đăng, ngày đăng và link nguồn. Giá đổi mỗi ngày: bài cũ thì mở link nguồn, nhập giá won hôm nay là ra giá bán mới (đã gồm cước, theo bảng giá shop).</p>
 <input id="q" type="search" placeholder="Mã bài, hãng, tên món…" autocomplete="off">
-<div class="days" id="days"></div><div id="out"></div>
+<div class="days" id="days"></div><div id="out"></div></div>
+<div id="v2" hidden><p id="bnote"></p><input id="bq" type="search" placeholder="Lọc theo tên, hãng, mã…" autocomplete="off"><table><thead><tr><th>Món</th><th>Won</th><th>Giá VN</th></tr></thead><tbody id="btb"></tbody></table></div>
 <p><a href="./">← Bài sale mới nhất</a></p>
 </main><script>
 const C={'Nhỏ':25000,'Vừa':54000,'Lớn':144000,'Cồng kềnh':270000};const gia=(won,size)=>{const b=won*19.3,l=won<20000?35000:won<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);return Math.ceil((b+l+(C[size]||25000))/5000)*5000};
@@ -37,4 +47,22 @@ fetch('all.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{all=j.sort((a,b)
  const days=[...new Set(all.map(x=>x.date))];document.getElementById('days').replaceChildren(...days.map(d=>{const a=document.createElement('a');a.href=d+'/';a.textContent='📅 '+d.split('-').reverse().join('/');return a}));
  const u=new URLSearchParams(location.search).get('q');if(u)q.value=u;show()}).catch(()=>out.textContent='Chưa tải được dữ liệu.');
 q.addEventListener('input',show);
+// Máy tính giá + bảng giá (giá won mới nhất: cur_won nếu đêm đó đã kiểm lại, không thì giá lúc đăng)
+const cw=document.getElementById('cw'),cs=document.getElementById('cs');function calc(){const w=+cw.value;if(!(w>0)){document.getElementById('cout').textContent='–';document.getElementById('cdet').textContent='';return}
+ const b=w*19.3,l=w<20000?35000:w<100000?Math.max(b*.1,35000):Math.max(b*.06,192000);document.getElementById('cout').textContent=vnd(gia(w,cs.value));
+ document.getElementById('cdet').textContent='Tiền hàng '+vnd(Math.round(b))+' + cước '+vnd(C[cs.value])+' + lãi '+vnd(Math.round(l))+' (làm tròn lên 5k)'}
+cw.addEventListener('input',calc);cs.addEventListener('change',calc);
+const t1=document.getElementById('t1'),t2=document.getElementById('t2');const tab=n=>{t1.classList.toggle('on',n===1);t2.classList.toggle('on',n===2);document.getElementById('v1').hidden=n!==1;document.getElementById('v2').hidden=n!==2;if(n===2)bang()};
+t1.onclick=()=>tab(1);t2.onclick=()=>tab(2);
+function bang(){const key=it=>it.url||it.code;const m=new Map();for(const it of all){const k=key(it);if(!m.has(k))m.set(k,it)}
+ const t=norm(document.getElementById('bq').value).trim().split(/\s+/).filter(Boolean);
+ const rows=[...m.values()].filter(it=>{const h=norm([it.code,it.brand,it.name].join(' '));return t.every(x=>h.includes(x))}).sort((a,b)=>(a.brand+a.name).localeCompare(b.brand+b.name));
+ const last=all.reduce((x,it)=>it.cur_date&&it.cur_date>x?it.cur_date:x,'');document.getElementById('bnote').textContent=m.size+' món đã đăng, mỗi món 1 dòng. Giá VN tính lại theo bảng giá shop. '+(last?'Giá won kiểm lại lần cuối: '+last.split('-').reverse().join('/')+'.':'Giá won là giá lúc đăng.')+' Món ghi "hết sale/hết hàng" thì mở link xem lại.';
+ document.getElementById('btb').replaceChildren(...rows.map(it=>{const tr=document.createElement('tr');const w=it.cur_won||it.won,dt=it.cur_date||it.date;
+  const a=document.createElement('td');const b=document.createElement('b');b.textContent=it.brand+' '+it.name;const sm=document.createElement('small');sm.textContent=' '+it.code+' • '+it.size+(it.status?' • '+it.status:'');a.append(b,sm);
+  if(/^https:\/\//.test(it.url||'')){const l=document.createElement('a');l.href=it.url;l.target='_blank';l.rel='noopener';l.textContent=' link';a.append(l)}
+  const c=document.createElement('td');c.className='n';c.textContent=w.toLocaleString('ko-KR')+'₩';const d2=document.createElement('small');d2.textContent=dt.slice(8,10)+'/'+dt.slice(5,7);c.append(document.createElement('br'),d2);
+  const e=document.createElement('td');e.className='n';e.textContent=vnd(gia(w,it.size));tr.append(a,c,e);return tr}))}
+document.getElementById('bq').addEventListener('input',bang);if(location.hash==='#bang')setTimeout(()=>tab(2),300);
+
 </script></body></html>
