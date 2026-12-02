@@ -163,26 +163,29 @@ let POSTED=null,LQ='',LF='all';
 async function loadPosted(){
   try{const r=await fetch('../all.json?v='+Date.now(),{cache:'no-store'});const a=await r.json();
     const m=new Map();for(const x of a){if(!x.won||!x.name)continue;const k=norm(x.brand+' '+x.name);const o=m.get(k);if(!o||x.date>=o.date)m.set(k,{...x,first:o?o.first:x.date})}
-    POSTED=[...m.values()].map(x=>({...x,kg:SIZES[x.size]??.3,img:x.file?`../${x.date}/${x.file}`:x.img,thumb:x.img}));try{localStorage.setItem(KEY+'_posted',JSON.stringify(POSTED))}catch(e){}}
+    POSTED=[...m.values()].map(x=>({...x,postWon:x.won,won:x.cur_won||x.won,kg:SIZES[x.size]??.3,img:x.file?`../${x.date}/${x.file}`:x.img,thumb:x.img}));try{localStorage.setItem(KEY+'_posted',JSON.stringify(POSTED))}catch(e){}}
   catch(e){try{POSTED=JSON.parse(localStorage.getItem(KEY+'_posted')||'[]')}catch(_){POSTED=[]}}
   if(TAB==='list')rList();
 }
+function flags(x){const f=[];if(x.status)f.push(`<span class="tag st-Huỷ">${esc(x.status)}</span>`);
+  if(x.postWon&&x.won!==x.postWon)f.push(`<span class="tag ${x.won>x.postWon?'st-Huỷ':'st-Đã-giao'}">${x.won>x.postWon?'Tăng giá':'Giảm giá'} ${won(x.postWon)} → ${won(x.won)}</span>`);return f.join('')}
+function changed(x){return !!(x.status||(x.postWon&&x.won!==x.postWon))}
 function allProducts(){const mine=D.mine.map(x=>({...x,src:'Tự lưu',mine:true,code:'',group:'mine'}));return [...mine,...(POSTED||[])]}
 function rList(){
   if(POSTED===null){$('#app').innerHTML='<div class="empty">Đang tải bảng giá…</div>';return}
   const days=[...new Set((POSTED||[]).map(x=>x.date))].sort().reverse();
   $('#app').innerHTML=`<div class="search"><input id="lQ" type="search" placeholder="Tìm tên, hãng, mã HC…" value="${esc(LQ)}"></div>
-  <div class="chips" id="lF"><button data-f="all">Tất cả</button><button data-f="beauty">Mỹ phẩm</button><button data-f="fashion">Thời trang</button><button data-f="mine">⭐ Tự lưu</button>${days.map(d=>`<button data-f="d${d}">${ddmm(d)}</button>`).join('')}</div>
+  <div class="chips" id="lF"><button data-f="all">Tất cả</button><button data-f="beauty">Mỹ phẩm</button><button data-f="fashion">Thời trang</button><button data-f="mine">⭐ Tự lưu</button><button data-f="chg">⚠️ Đổi giá / hết</button>${days.map(d=>`<button data-f="d${d}">${ddmm(d)}</button>`).join('')}</div>
   <div class="muted" id="lN" style="margin:0 0 8px"></div><div id="lR"></div>`;
   document.querySelectorAll('#lF button').forEach(b=>b.classList.toggle('on',b.dataset.f===LF));
-  const draw=()=>{const q=norm(LQ);let a=allProducts().filter(x=>LF==='all'||(LF[0]==='d'?x.date===LF.slice(1):LF==='mine'?x.mine:(x.group||'beauty')===LF));
+  const draw=()=>{const q=norm(LQ);let a=allProducts().filter(x=>LF==='all'||(LF==='chg'?changed(x):LF[0]==='d'?x.date===LF.slice(1):LF==='mine'?x.mine:(x.group||'beauty')===LF));
     if(q)a=a.filter(x=>norm([x.brand,x.name,x.code,x.post_code,x.src].join(' ')).includes(q));
     a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));
-    $('#lN').textContent=a.length+' món • giá theo tỉ giá '+D.set.rate;
+    {const last=(POSTED||[]).reduce((m,x)=>x.cur_date&&x.cur_date>m?x.cur_date:m,'');const nc=(POSTED||[]).filter(changed).length;$('#lN').textContent=a.length+' món • tỉ giá '+D.set.rate+(last?' • kiểm giá lần cuối '+ddmm(last):'')+(nc?' • '+nc+' món đổi giá/hết':'')}
     $('#lR').innerHTML=a.length?a.slice(0,300).map((x,i)=>{const p=priceOf(x.won,x.kg);const chg=x.price&&x.price!==p;
       return `<div class="item" data-i="${i}">${x.thumb||x.img?`<img src="${esc(x.thumb||x.img)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.t!=1){this.dataset.t=1;this.src='${esc(x.img||'')}'}">`:'<img alt="">'}
       <div class="tx"><b>${esc(x.brand?x.brand+' ':'')}${esc(x.name)}</b><div class="muted">${x.code?`<span class="tag">${esc(x.code)}</span>`:''}${won(x.won)} • ${esc(x.size||'')}${x.date?' • '+ddmm(x.date):''}${x.off?` • -${x.off}%`:''}</div>
-      ${chg?`<div class="muted">Giá đã đăng: ${vnd(x.price)}</div>`:''}</div><div class="pr">${vnd(p)}</div></div>`}).join(''):'<div class="empty">Không thấy món nào. Qua tab Tính giá để tính món mới.</div>';
+      ${flags(x)?`<div style="margin-top:3px">${flags(x)}</div>`:''}${chg?`<div class="muted">Giá đã đăng: ${vnd(x.price)}</div>`:''}</div><div class="pr">${vnd(p)}</div></div>`}).join(''):'<div class="empty">Không thấy món nào. Qua tab Tính giá để tính món mới.</div>';
     $('#lR').onclick=e=>{const el=e.target.closest('.item');if(el)prodDlg(a[+el.dataset.i])}};
   $('#lQ').oninput=e=>{LQ=e.target.value;draw()};
   $('#lF').onclick=e=>{const b=e.target.closest('button');if(!b)return;LF=b.dataset.f;document.querySelectorAll('#lF button').forEach(x=>x.classList.toggle('on',x===b));draw()};
@@ -192,7 +195,7 @@ function prodDlg(x){const p=priceOf(x.won,x.kg),cost=costOf(x.won,x.kg);
   openDlg(`<h2>${esc(x.brand||'')} <button class="x" onclick="closeDlg()">×</button></h2>
   ${x.img?`<img src="${esc(x.img)}" style="width:100%;border-radius:12px;max-height:340px;object-fit:contain;background:var(--soft)">`:''}
   <h3 class="mt">${esc(x.name)}</h3><div class="big">${vnd(p)}</div>
-  <div class="kv"><span>Giá Hàn</span><b>${won(x.won)}${x.orig?` <s class="muted">${won(x.orig)}</s>`:''}</b></div>
+  ${flags(x)?`<div style="margin:6px 0">${flags(x)}</div>`:''}<div class="kv"><span>Giá Hàn${x.cur_date?' (kiểm '+ddmm(x.cur_date)+')':''}</span><b>${won(x.won)}${x.orig?` <s class="muted">${won(x.orig)}</s>`:''}</b></div>
   <div class="kv"><span>Cỡ</span><b>${esc(x.size)} (${x.kg}kg)</b></div>
   <div class="kv"><span>Tiền gốc thật</span><b>${vnd(cost)}</b></div><div class="kv"><span>Lãi thật</span><b class="pos">${vnd(p-cost)}</b></div>
   ${x.code?`<div class="kv"><span>Mã bài</span><b>${esc(x.code)} • ${ddmm(x.date)}</b></div>`:''}
