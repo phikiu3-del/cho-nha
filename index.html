@@ -1169,7 +1169,7 @@ function vOrders(){
 function openOrder(id){
   const o=orders.find(x=>x.id===id),c=o.cid&&C(o.cid);sheetMode='order';
   openSheet('Đơn '+o.id,`<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px"><div class="big num" style="font-size:34px">${fmt(orderTotal(o))}</div><span class="pill ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span></div>
-   <div class="group">${o.items.map(i=>{const p=P(i.id);return `<div class="cell"><div class="em" style="${p?tint(p):''}">${pic(p)}</div><div class="grow"><div class="t">${esc(p?.name||i.name||'Đã xóa')}</div><div class="s num">${fmt(iPrice(i))} × ${i.qty}${iCost(i)?` · lời ${fmt((iPrice(i)-iCost(i))*i.qty)}`:''}</div></div><div class="r num">${fmt(iPrice(i)*i.qty)}</div></div>`}).join('')}
+   <div class="group">${o.items.map(i=>{const p=P(i.id);return `<div class="cell"><div class="em" style="${p?tint(p):''}">${pic(p)}</div><div class="grow"><div class="t">${esc(p?.name||i.name||'Đã xóa')}</div><div class="s num">${fmt(iPrice(i))} × ${i.qty}</div></div><div class="r num">${fmt(iPrice(i)*i.qty)}</div></div>`}).join('')}
    ${o.discount?`<div class="cell"><span class="grow">${o.promo?'🎁 '+esc(o.promo):'Giảm giá'}</span><span class="inc num">−${fmt(o.discount)}</span></div>`:''}</div>
    <div class="group">${c?`<button class="cell" data-cust="${c.id}"><span class="grow">Khách hàng</span><span class="r">${esc(c.name)}</span>${CHEV}</button>`:`<div class="cell"><span class="grow">Khách hàng</span><span class="r">${esc(o.name)}</span></div>`}
    <div class="cell"><span class="grow">Thời gian</span><span class="r">${new Date(o.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})}</span></div>
